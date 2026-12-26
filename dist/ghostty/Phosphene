@@ -1,11 +1,12 @@
-# Phosphene draft. ANSI roles need visual review.
+# Phosphene · generated from tokens/surfaces/terminal.tokens.json
 background = #080a09
 foreground = #d7cfb0
-selection-background = #171d1b
+selection-background = #46534f
 selection-foreground = #eee4c8
 cursor-color = #9fdca5
 cursor-text = #050606
-palette = 0=#77817d
+minimum-contrast = 4.5
+palette = 0=#080a09
 palette = 1=#ff5048
 palette = 2=#6f9b72
 palette = 3=#d6a33a
@@ -18,6 +19,6 @@ palette = 9=#ff5048
 palette = 10=#9fdca5
 palette = 11=#f2c94c
 palette = 12=#9eb7bc
-palette = 13=#acb6b0
-palette = 14=#74d7c1
+palette = 13=#c0aaa0
+palette = 14=#8ee6d1
 palette = 15=#eee4c8

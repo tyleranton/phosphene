@@ -43,4 +43,4 @@ The website gives prose a single deep background. In Obsidian the note, its tab 
 
 Waybar uses a small, stable type scale. Keep ordinary readings legible at a glance, with brighter green for healthy states and amber, yellow and red for increasing urgency. Compare ordinary, empty and disconnected states on the actual wallpaper.
 
-Choose exact roles in [the token files](tokens/). The [style guide](dist/index.html) shows how the approved mappings work together. Treat the terminal palette as an experiment. General GTK applications still need their own design review.
+Choose exact roles in [the token files](tokens/). The [style guide](dist/index.html) shows how the approved mappings work together. In Ghostty, keep ANSI black dark for labels on bright fills. Use bright black for comments. Review terminal colors with the user’s opacity and wallpaper. General GTK applications still need their own design review.

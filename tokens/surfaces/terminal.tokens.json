@@ -1,7 +1,7 @@
 {
   "$type": "color",
   "ghostty": {
-    "$description": "Draft derived from Phosphene. ANSI slots are provisional pending review.",
+    "$description": "Ghostty colors and contrast. The host controls transparency.",
     "background": {
       "$value": "{surface.canvas}"
     },
@@ -9,7 +9,7 @@
       "$value": "{text.body}"
     },
     "selection-background": {
-      "$value": "{surface.selected}"
+      "$value": "{palette.steel2}"
     },
     "selection-foreground": {
       "$value": "{text.strong}"
@@ -21,7 +21,7 @@
       "$value": "{surface.inset}"
     },
     "ansi0": {
-      "$value": "{palette.ash}"
+      "$value": "{palette.black}"
     },
     "ansi1": {
       "$value": "{palette.emergency}"
@@ -60,13 +60,33 @@
       "$value": "{palette.network}"
     },
     "ansi13": {
-      "$value": "{palette.navText}"
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7529411764705882,
+          0.6666666666666666,
+          0.6274509803921569
+        ],
+        "hex": "#c0aaa0"
+      }
     },
     "ansi14": {
-      "$value": "{palette.cyan}"
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5568627450980392,
+          0.9019607843137255,
+          0.8196078431372549
+        ],
+        "hex": "#8ee6d1"
+      }
     },
     "ansi15": {
       "$value": "{palette.paper}"
+    },
+    "minimum-contrast": {
+      "$type": "number",
+      "$value": 4.5
     }
   }
 }

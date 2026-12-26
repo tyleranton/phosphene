@@ -26,7 +26,7 @@ These commands operate within this project. They do not install themes, edit con
 
 - [Palette](tokens/palette.tokens.json) defines the swatches. [Semantic roles](tokens/semantic.tokens.json) assign meaning. [Type](tokens/typography.tokens.json) and [spacing](tokens/spacing.tokens.json) provide shared defaults. [Surface mappings](tokens/surfaces/) record local roles.
 - [Components](components/) provides opt-in web styles. Load `dist/phosphene.css` and put `class="ph"` on a container. The file includes the shared variables. Add a surface stylesheet when using application roles.
-- [Adapters](adapters/) emit CSS custom properties for the website and Obsidian, GTK color definitions for Waybar, installable Obsidian and Waybar styles, and an experimental Ghostty theme. [The preview](preview/index.html) uses the generated values.
+- [Adapters](adapters/) emit CSS custom properties for the website and Obsidian, GTK color definitions for Waybar, installable Obsidian and Waybar styles, and a Ghostty theme. [The preview](preview/index.html) uses the generated values.
 - [Contrast results](dist/contrast.json) contain raw ratios for selected pairs. The checks use 4.5 for regular text and 3 for focus outlines. Waybar checks include the brightest wallpaper behind its translucent background and the critical-state tint. See [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
 | Target | Output | Scope |
@@ -34,7 +34,7 @@ These commands operate within this project. They do not install themes, edit con
 | Website | `website.css` | Browser variables and matching values in `website.json`. |
 | Obsidian | `obsidian/` | Native package plus separate web variables in `obsidian.css`. |
 | Waybar | `waybar.css` | GTK definitions plus the complete stylesheet and Pango colors under `waybar/`. |
-| Ghostty | `ghostty-draft.conf` | Provisional opaque palette. Review ANSI pairings, selections and transparency in context before adoption. |
+| Ghostty | `ghostty/Phosphene` | Native theme with 16 ANSI slots, cursor, selection and minimum contrast. |
 
 ## Consumers
 
@@ -43,14 +43,15 @@ Create an ignored `phosphene.local.json` with only the targets you use. Website 
 ```json
 {
   "website": { "root": "/path/to/site", "css": "assets/phosphene.css", "json": "data/phosphene.json" },
+  "ghostty": "/path/to/ghostty",
   "obsidian": "/path/to/vault",
   "waybar": { "root": "/path/to/bar", "css": "style.css", "json": "colors.json" }
 }
 ```
 
-Run `phosphene diff <target>` before and after each update. Use `phosphene sync website`, `phosphene sync waybar` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
+Run `phosphene diff <target>` before and after each update. Use `phosphene sync website`, `phosphene sync waybar`, `phosphene install ghostty` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
 
-Every update verifies the generated build first. The command adopts matching files without rewriting them, backs up changed files under `.local/<target>/backup-*` and replaces each file atomically. It refuses unfamiliar edits based on hashes from the last update. Reconcile those edits with the sources before retrying. After an interruption, compare again and restore the original files from the printed backup if needed. Keep both generated files with each consumer checkout. Building or deploying a consumer requires no access to this project.
+Every update verifies the generated build first. The command adopts matching files without rewriting them, backs up changed files under `.local/<target>/backup-*` and replaces each file atomically. It refuses unfamiliar edits based on hashes from the last update. Reconcile those edits with the sources before retrying. After an interruption, compare again and restore the original files from the printed backup if needed. Keep the generated pairs with the website and Waybar checkouts. Building or deploying a consumer requires no access to this project.
 
 ### Website
 
@@ -59,6 +60,12 @@ Load the stylesheet in the browser and use the JSON for build-time colors. Keep 
 ### Waybar
 
 The [GTK template](integrations/waybar/style.css.tmpl) supplies styling. The JSON supplies Pango colors. Keep module settings, thresholds and commands in the consumer. Compare the rendered configuration and stylesheet before reloading, then check the running bar.
+
+### Ghostty
+
+Point `ghostty` at the directory containing your Ghostty config. Run `phosphene install ghostty` to install only `themes/Phosphene`. If an existing theme differs on first install, back it up outside that path first. Select `theme = Phosphene` in your config and remove any overrides for settings you want the theme to control. Opacity, keybindings and cursor behavior stay local.
+
+The [terminal tokens](tokens/surfaces/terminal.tokens.json) define the palette and minimum contrast. Run `ghostty +validate-config` and inspect `ghostty +show-config --changes-only=false` for overrides. Reload Ghostty and review comments, a selection, the cursor and ANSI black on a bright label. The guide checks opaque colors. Transparency and application-specified colors can change rendered contrast.
 
 ### Obsidian
 

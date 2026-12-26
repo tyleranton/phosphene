@@ -74,7 +74,7 @@ td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
 <button aria-pressed="true" data-id="obsidian">Obsidian</button>
 <button aria-pressed="false" data-id="website">Website</button>
 <button aria-pressed="false" data-id="waybar">Waybar</button>
-<button aria-pressed="false" data-id="ghostty">Ghostty · draft</button>
+<button aria-pressed="false" data-id="ghostty">Ghostty</button>
 </div>
 <section class="sample" id="obsidian">
 <div class="strip"><span>Files</span><b>Field notes</b></div>
@@ -85,7 +85,7 @@ td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
 <section hidden class="sample site" id="website"><article><h3>Night Ledger</h3><p>A journal of typography, printmaking and the small decisions that shape a page.</p><br><a href="#type">Reading in monospace →</a></article></section>
 <section hidden class="sample" id="waybar"><div class="bar">01　02 <b>03</b> APP editor
 <span style="color:var(--ph-waybar-tasks)">✓ 3</span><span style="color:var(--ph-waybar-idle-cpu)">CPU 2%</span><span style="color:var(--ph-waybar-low-usage)">MEM 30%</span><span style="color:var(--ph-waybar-medium-usage)">DSK 66%</span><span style="color:var(--ph-waybar-network)">NET ▅</span><span style="color:var(--ph-waybar-connected-bluetooth)">BT 70%</span></div></section>
-<section hidden class="sample terminal" id="ghostty"><span style="color:var(--ph-ghostty-cursor-color)">›</span> phosphene check<div id="ansi"></div><small>Provisional ANSI slots 0–15. Review against real terminal output before adopting.</small></section>
+<section hidden class="sample terminal" id="ghostty"><span style="color:var(--ph-ghostty-cursor-color)">›</span> phosphene <span style="background:var(--ph-ghostty-selection-background);color:var(--ph-ghostty-selection-foreground)">check</span><span style="background:var(--ph-ghostty-cursor-color);color:var(--ph-ghostty-cursor-text)">&nbsp;</span><div id="ansi"></div><small>ANSI colors 0–15 · Opacity follows your terminal settings.</small></section>
 <small id="caption"></small>
 <h2 id="palette">Palette</h2>
 <div id="copy" role="status">Select a swatch to copy its hex value.</div><div class="swatches"></div>
@@ -102,7 +102,7 @@ const captions={
  obsidian:'Note '+tokens['obsidian.note']+' · Sidebar '+tokens['obsidian.sidebar'],
  website:'Reading surface '+tokens['website.background'],
  waybar:'Example values · '+tokens['waybar.opacity']*100+'% opacity in GTK',
- ghostty:'Draft only · opaque background'
+ ghostty:'Opaque preview · Minimum contrast '+tokens['ghostty.minimum-contrast']+':1 in Ghostty'
 }
 for(const button of buttons) button.onclick=()=>{
  for(const other of buttons){

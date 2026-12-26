@@ -54,7 +54,7 @@ test('adapters are deterministic and contain expected roles',()=>{
   assert.match(files['waybar.css'],/alpha\(@ph_critical_tint, 0.18\)/)
   assert.match(files['obsidian.css'],/--ph-obsidian-active-tab: #080a09/)
   assert.match(files['website.css'],/--ph-website-background: #050606/)
-  assert.equal(files['ghostty-draft.conf'].match(/^palette =/gm).length,16)
+  assert.equal(files['ghostty/Phosphene'].match(/^palette =/gm).length,16)
 })
 test('check detects stale output without writing over it',t=>{
   const dir=mkdtempSync(join(tmpdir(),'phosphene-'))

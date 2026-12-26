@@ -135,9 +135,142 @@
   {
     "fg": "ghostty.selection-foreground",
     "bg": "ghostty.selection-background",
-    "ratio": 13.49084862048214,
+    "ratio": 6.345923085224526,
     "min": 4.5,
-    "background": "#171d1b"
+    "background": "#46534f"
+  },
+  {
+    "fg": "ghostty.cursor-text",
+    "bg": "ghostty.cursor-color",
+    "ratio": 12.804917414181455,
+    "min": 4.5,
+    "background": "#9fdca5"
+  },
+  {
+    "fg": "ghostty.cursor-color",
+    "bg": "ghostty.background",
+    "ratio": 12.531875347558062,
+    "min": 3,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi0",
+    "bg": "ghostty.ansi11",
+    "ratio": 12.512662984858416,
+    "min": 4.5,
+    "background": "#f2c94c"
+  },
+  {
+    "fg": "ghostty.ansi15",
+    "bg": "ghostty.ansi0",
+    "ratio": 15.663265980532655,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi1",
+    "bg": "ghostty.background",
+    "ratio": 6.138911527316867,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi2",
+    "bg": "ghostty.background",
+    "ratio": 6.247053435192754,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi3",
+    "bg": "ghostty.background",
+    "ratio": 8.659662588644998,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi4",
+    "bg": "ghostty.background",
+    "ratio": 6.6487211836927385,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi5",
+    "bg": "ghostty.background",
+    "ratio": 10.213016265562304,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi6",
+    "bg": "ghostty.background",
+    "ratio": 11.565652198352444,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi7",
+    "bg": "ghostty.background",
+    "ratio": 12.708368092481194,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi8",
+    "bg": "ghostty.background",
+    "ratio": 7.6644743050759425,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi9",
+    "bg": "ghostty.background",
+    "ratio": 6.138911527316867,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi10",
+    "bg": "ghostty.background",
+    "ratio": 12.531875347558062,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi11",
+    "bg": "ghostty.background",
+    "ratio": 12.512662984858416,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi12",
+    "bg": "ghostty.background",
+    "ratio": 9.410527836568306,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi13",
+    "bg": "ghostty.background",
+    "ratio": 8.980734884147234,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi14",
+    "bg": "ghostty.background",
+    "ratio": 13.604768761813796,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.ansi15",
+    "bg": "ghostty.background",
+    "ratio": 15.663265980532655,
+    "min": 4.5,
+    "background": "#080a09"
   },
   {
     "fg": "waybar.tasks",

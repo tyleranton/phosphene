@@ -25,4 +25,4 @@ The helper removes its temporary checkout, npm dependency and vault on exit. Evi
 
 ## Other targets
 
-For website or Waybar output, follow the [consumer checks](../../../README.md#consumers) for the affected target. Use a disposable consumer for write tests. A clean diff verifies file equality only. Check the actual host separately for rendering changes, including editor and reading modes in Obsidian, browser routes and cards on the consumer website, or the loaded stylesheet and evaluated config on Waybar. Keep live installation separate from verification.
+For website, Ghostty or Waybar output, follow the [consumer checks](../../../README.md#consumers) for the affected target. Use a disposable consumer for write tests. A clean diff verifies file equality only. Check the actual host separately for rendering changes, including editor and reading modes in Obsidian, browser routes and cards on the consumer website, ANSI colors, cursor and selection in Ghostty at the configured opacity, or the loaded stylesheet and evaluated config on Waybar. Keep live installation separate from verification.
