@@ -1,0 +1,52 @@
+window {
+  background: {{canvas}};
+  color: {{body}};
+  font-family: {{family}};
+  font-size: 15px;
+}
+#window-box {
+  background: {{panel}};
+  border: 1px solid {{rule}};
+  border-radius: 4px;
+  padding: 32px 36px;
+}
+#clock-label {
+  color: {{heading}};
+  font-size: 40px;
+  font-weight: 500;
+}
+#date-label {
+  color: {{secondary}};
+  font-size: 15px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+#body-grid { margin-top: 22px; }
+#input-label { color: {{body}}; }
+#input-field {
+  min-width: 280px;
+  min-height: 38px;
+  padding: 0 10px;
+  background: {{field}};
+  color: {{heading}};
+  caret-color: {{accent}};
+  border: 1px solid {{border}};
+  border-radius: 3px;
+  box-shadow: none;
+}
+#input-field:focus { border-color: {{focus}}; }
+#unlock-button, #unlock-button.suggested-action {
+  background: {{selected}};
+  color: {{accent}};
+  border: 1px solid {{active}};
+  border-radius: 3px;
+  box-shadow: none;
+  text-shadow: none;
+  margin-top: 8px;
+  padding: 8px 16px;
+}
+#unlock-button:hover { color: {{heading}}; border-color: {{accent}}; }
+#unlock-button:focus { border-color: {{focus}}; }
+#unlock-button:active { background: {{active}}; color: {{canvas}}; }
+#warning-label { color: {{warning}}; }
+#error-label, #message-box label { color: {{error}}; }

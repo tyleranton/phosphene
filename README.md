@@ -36,6 +36,7 @@ These commands operate within this project. They do not install themes, edit con
 | Waybar | `waybar.css` | GTK definitions plus the complete stylesheet and Pango colors under `waybar/`. |
 | Ghostty | `ghostty/Phosphene` | Native theme with 16 ANSI slots, cursor, selection and minimum contrast. |
 | GTK | `gtk/` | Base16 colors and separate GTK 3 and GTK 4 overrides for a dark theme. |
+| Session | `session/` | gtklock stylesheet and a Qt 6 SDDM theme. |
 
 ## Consumers
 
@@ -44,6 +45,7 @@ Create an ignored `phosphene.local.json` with only the targets you use. Website 
 ```json
 {
   "website": { "root": "/path/to/site", "css": "assets/phosphene.css", "json": "data/phosphene.json" },
+  "session": { "root": "/path/to/checkout", "directory": "themes/session" },
   "gtk": { "root": "/path/to/checkout", "directory": "themes/gtk" },
   "ghostty": "/path/to/ghostty",
   "obsidian": "/path/to/vault",
@@ -51,7 +53,7 @@ Create an ignored `phosphene.local.json` with only the targets you use. Website 
 }
 ```
 
-Run `phosphene diff <target>` before and after each update. Use `phosphene sync gtk`, `phosphene sync website`, `phosphene sync waybar`, `phosphene install ghostty` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
+Run `phosphene diff <target>` before and after each update. Use `phosphene sync session`, `phosphene sync gtk`, `phosphene sync website`, `phosphene sync waybar`, `phosphene install ghostty` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
 
 Every update verifies the generated build first. The command adopts matching files without rewriting them, backs up changed files under `.local/<target>/backup-*` and replaces each file atomically. It refuses unfamiliar edits based on hashes from the last update. Reconcile those edits with the sources before retrying. After an interruption, compare again and restore the original files from the printed backup if needed. Keep generated outputs with each consumer checkout. Building or deploying a consumer requires no access to this project.
 
@@ -62,6 +64,14 @@ Load the stylesheet in the browser and use the JSON for build-time colors. Keep 
 ### Waybar
 
 The [GTK template](integrations/waybar/style.css.tmpl) supplies styling. The JSON supplies Pango colors. Keep module settings, thresholds and commands in the consumer. Compare the rendered configuration and stylesheet before reloading, then check the running bar.
+
+### Session
+
+The [session tokens](tokens/surfaces/session.tokens.json) drive both [native screens](integrations/session/). Run `phosphene sync session` to copy the files into a checkout. This does not lock the desktop or restart a service.
+
+- Point gtklock at `gtklock.css`. Use `%H:%M` and `%A, %-d %B` for the time and date.
+- Package the complete `sddm/` directory as the `phosphene` theme. Make JetBrains Mono available to the greeter. F10 shuts down and F11 restarts the computer.
+- Test the greeter with `sddm-greeter-qt6 --test-mode --theme "$PWD/dist/session/sddm"` on a private display. Check focus traversal and the session menu without submitting credentials. Preview gtklock only in a separate nested Wayland session with its own socket. Opening it on the primary display locks the session.
 
 ### GTK
 

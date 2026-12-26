@@ -1,0 +1,52 @@
+window {
+  background: #050606;
+  color: #d7cfb0;
+  font-family: "JetBrains Mono", "Roboto Mono", monospace;
+  font-size: 15px;
+}
+#window-box {
+  background: #0c0f0e;
+  border: 1px solid #303a37;
+  border-radius: 4px;
+  padding: 32px 36px;
+}
+#clock-label {
+  color: #eee4c8;
+  font-size: 40px;
+  font-weight: 500;
+}
+#date-label {
+  color: #acb6b0;
+  font-size: 15px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+#body-grid { margin-top: 22px; }
+#input-label { color: #d7cfb0; }
+#input-field {
+  min-width: 280px;
+  min-height: 38px;
+  padding: 0 10px;
+  background: #080a09;
+  color: #eee4c8;
+  caret-color: #9fdca5;
+  border: 1px solid #77817d;
+  border-radius: 3px;
+  box-shadow: none;
+}
+#input-field:focus { border-color: #d6a33a; }
+#unlock-button, #unlock-button.suggested-action {
+  background: #171d1b;
+  color: #9fdca5;
+  border: 1px solid #6f9b72;
+  border-radius: 3px;
+  box-shadow: none;
+  text-shadow: none;
+  margin-top: 8px;
+  padding: 8px 16px;
+}
+#unlock-button:hover { color: #eee4c8; border-color: #9fdca5; }
+#unlock-button:focus { border-color: #d6a33a; }
+#unlock-button:active { background: #6f9b72; color: #050606; }
+#warning-label { color: #f2c94c; }
+#error-label, #message-box label { color: #ff5048; }

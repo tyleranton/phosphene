@@ -8,12 +8,12 @@ import {syncTarget} from '../lib/sync.js'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const [command='help', ...args]=process.argv.slice(2)
-const usage='phosphene build | check | preview [--no-open] | diff (obsidian|ghostty|website|waybar|gtk) | install (obsidian|ghostty) | sync (website|waybar|gtk)'
+const usage='phosphene build | check | preview [--no-open] | diff (obsidian|ghostty|website|waybar|gtk|session) | install (obsidian|ghostty) | sync (website|waybar|gtk|session)'
 
 function run() {
   if(['help','--help','-h'].includes(command)) return console.log(usage)
   const target=args[0]
-  const consumers={install:['obsidian','ghostty'],sync:['website','waybar','gtk'],diff:['obsidian','ghostty','website','waybar','gtk']}
+  const consumers={install:['obsidian','ghostty'],sync:['website','waybar','gtk','session'],diff:['obsidian','ghostty','website','waybar','gtk','session']}
   const transfer=Object.hasOwn(consumers,command)
   if(transfer) {
     if(args.length!==1 || !consumers[command].includes(target)) throw Error(usage)

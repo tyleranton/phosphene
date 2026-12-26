@@ -39,7 +39,7 @@ async function inspect(browser, label, url, expected) {
   await page.locator('#obsidian .note').waitFor({state:'visible'})
   await page.evaluate(() => document.fonts.ready)
   log(label+' '+url+' sha256 '+hash(readFileSync(local)))
-  for (const id of ['website','waybar','ghostty','gtk','obsidian']) {
+  for (const id of ['website','waybar','ghostty','gtk','session','obsidian']) {
     const button = page.locator('button[data-id="'+id+'"]')
     log("Clicking "+id)
     await button.click({timeout:4000})

@@ -102,3 +102,21 @@ test('GTK sync manages the three outputs together and preserves local changes',t
   assert.equal(readFileSync(join(backup,'config/gtk/gtk3.css'),'utf8'),original)
   assert.deepEqual(sync(false).differences,[])
 })
+
+test('session sync copies both themes and protects local edits',t=>{
+  const root=mkdtempSync(join(tmpdir(),'phosphene-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const {files}=compile()
+  const sync=write=>syncTarget(files,'session',{root,directory:'screens'},write,join(root,'.state'))
+  const names=['gtklock.css','sddm/Main.qml','sddm/metadata.desktop','sddm/theme.conf']
+  assert.deepEqual(sync(false).differences,names.map(n=>'screens/'+n))
+  sync(true)
+  for(const name of names) {
+    assert.equal(readFileSync(join(root,'screens',name),'utf8'),files['session/'+name])
+  }
+  assert.deepEqual(sync(false).differences,[])
+  const theme=join(root,'screens/sddm/Main.qml')
+  writeFileSync(theme,'local edit')
+  assert.throws(()=>sync(true),/local edits/)
+  assert.equal(readFileSync(theme,'utf8'),'local edit')
+})

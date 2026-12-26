@@ -1,0 +1,50 @@
+{
+  "$type": "color",
+  "session": {
+    "canvas": {
+      "$value": "{surface.inset}"
+    },
+    "panel": {
+      "$value": "{surface.group}"
+    },
+    "field": {
+      "$value": "{surface.canvas}"
+    },
+    "selected": {
+      "$value": "{surface.selected}"
+    },
+    "rule": {
+      "$value": "{semantic.rule}"
+    },
+    "terminalRule": {
+      "$value": "{palette.steel2}"
+    },
+    "border": {
+      "$value": "{palette.ash}"
+    },
+    "body": {
+      "$value": "{text.body}"
+    },
+    "heading": {
+      "$value": "{text.strong}"
+    },
+    "secondary": {
+      "$value": "{palette.navText}"
+    },
+    "accent": {
+      "$value": "{semantic.link}"
+    },
+    "active": {
+      "$value": "{semantic.active}"
+    },
+    "focus": {
+      "$value": "{semantic.focus}"
+    },
+    "warning": {
+      "$value": "{semantic.warning}"
+    },
+    "error": {
+      "$value": "{semantic.error}"
+    }
+  }
+}

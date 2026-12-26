@@ -51,6 +51,22 @@ article{padding:2rem clamp(1rem,4vw,4rem) 3rem;max-width:78ch}
 .gtk .sound{border-top:var(--rule);padding:1rem}
 .gtk input{accent-color:var(--ph-gtk-accent);vertical-align:middle;width:min(18rem,50%)}
 .gtk input:focus-visible{outline:2px solid var(--ph-gtk-focus)}
+.session{background:var(--ph-session-canvas);padding:2rem 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:center}
+.session section{background:var(--ph-session-panel);color:var(--ph-session-body);border:1px solid var(--ph-session-rule);border-radius:4px;padding:1.5rem;font-size:.875rem}
+.session h3{color:var(--ph-session-heading);font-size:1.1rem;text-align:center;margin-bottom:1.5rem}
+.session p{display:flex;align-items:center;gap:1rem;margin:.75rem 0}
+.session span,.session b{border-radius:3px;padding:.5rem .7rem;border:1px solid var(--ph-session-border)}
+.session span{flex:1;background:var(--ph-session-field);color:var(--ph-session-heading)}
+.session span.focused{border-color:var(--ph-session-focus)}
+.session b{display:block;text-align:center;font-weight:500;color:var(--ph-session-accent);background:var(--ph-session-selected);border-color:var(--ph-session-active)}
+.session .login{background:none;border:0;padding:1rem .25rem;font-size:.8rem}
+.session .login h3{text-align:left;color:var(--ph-session-focus);margin-bottom:.2rem;letter-spacing:.06em}
+.session .login p{display:grid;grid-template-columns:6em 1fr}
+.session .login span{border-radius:0;border-color:var(--ph-session-terminal-rule)}
+.session .login span.focused{border-color:var(--ph-session-active)}
+.session .login .status{border-top:1px dashed var(--ph-session-terminal-rule);padding-top:1rem}
+.session .login em{color:var(--ph-session-active)}
+.session .login footer{color:var(--ph-session-secondary);line-height:2}
 .terminal{background:var(--ph-ghostty-background);color:var(--ph-ghostty-foreground);padding:2rem}
 #ansi{display:grid;grid-template-columns:repeat(8,1fr);max-width:32rem;margin:1.5rem 0}
 #ansi i{height:2rem}
@@ -86,6 +102,7 @@ td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
 <button aria-pressed="false" data-id="waybar">Waybar</button>
 <button aria-pressed="false" data-id="ghostty">Ghostty</button>
 <button aria-pressed="false" data-id="gtk">GTK</button>
+<button aria-pressed="false" data-id="session">Session</button>
 </div>
 <section class="sample" id="obsidian">
 <div class="strip"><span>Files</span><b>Field notes</b></div>
@@ -103,6 +120,13 @@ td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
 <div class="files"><span class="selected">Archive</span><span>Design</span><span>Notes</span></div></div>
 <div class="sound"><label>System Sounds <input type="range" value="65"></label></div>
 </section>
+<section hidden class="sample session" id="session">
+<section><h3>Lock screen</h3><p>Password <span class="focused">••••••</span></p><b>Unlock</b></section>
+<section class="login"><h3>SYSTEM LOGIN</h3>
+<p>USER ID <span>alex</span></p><p>PASSWORD <span class="focused">••••••</span></p><p>SESSION <span>Niri</span></p>
+<p class="status">STATUS <em>READY</em></p>
+<footer><em>[ ENTER ] SIGN IN</em> &nbsp; [ F10 ] POWER OFF &nbsp; [ F11 ] REBOOT</footer></section>
+</section>
 <small id="caption"></small>
 <h2 id="palette">Palette</h2>
 <div id="copy" role="status">Select a swatch to copy its hex value.</div><div class="swatches"></div>
@@ -119,6 +143,7 @@ const captions={
  obsidian:'Note '+tokens['obsidian.note']+' · Sidebar '+tokens['obsidian.sidebar'],
  website:'Reading surface '+tokens['website.background'],
  waybar:'Example values · '+tokens['waybar.opacity']*100+'% opacity in GTK',
+ session:'gtklock and SDDM · Static control examples',
  gtk:'GTK 3 selection and GTK 4 controls · Browser approximation',
  ghostty:'Opaque preview · Minimum contrast '+tokens['ghostty.minimum-contrast']+':1 in Ghostty'
 }

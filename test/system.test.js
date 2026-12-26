@@ -79,3 +79,16 @@ test('GTK separates toolkit syntax and checks selected labels',()=>{
   entries.get('gtk.selection').value='{palette.phosphorDim}'
   assert.throws(()=>check(entries,resolve(entries)),/gtk.selectedText/)
 })
+
+test('session controls use their own focus roles and native password handling',()=>{
+  const {files}=compile()
+  const {['session.focus']:focus}=resolve(load())
+  assert.ok(files['session/sddm/theme.conf'].includes('focus='+focus+'\n'))
+  assert.ok(files['session/gtklock.css'].includes('#input-field:focus { border-color: '+focus+'; }'))
+  assert.doesNotMatch(files['session/gtklock.css'],/\{\{/)
+  const qml=files['session/sddm/Main.qml']
+  assert.match(qml,/focusColor: config.active/)
+  assert.match(qml,/PasswordBox\s*\{/)
+  assert.match(qml,/sddm\.login\(username.text, password.text, session.index\)/)
+  assert.match(qml,/onLoginFailed\(\)[^}]*password\.text = ""/)
+})

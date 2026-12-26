@@ -371,6 +371,90 @@
     "background": "#080a09"
   },
   {
+    "fg": "session.heading",
+    "bg": "session.panel",
+    "ratio": 15.19468557714475,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.body",
+    "bg": "session.panel",
+    "ratio": 12.328186063102521,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.secondary",
+    "bg": "session.panel",
+    "ratio": 9.238006083163542,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.accent",
+    "bg": "session.panel",
+    "ratio": 12.156973254159146,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.warning",
+    "bg": "session.panel",
+    "ratio": 12.138335646218502,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.error",
+    "bg": "session.panel",
+    "ratio": 5.9552605797170495,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.heading",
+    "bg": "session.field",
+    "ratio": 15.663265980532655,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "session.accent",
+    "bg": "session.selected",
+    "ratio": 10.793766348268859,
+    "min": 4.5,
+    "background": "#171d1b"
+  },
+  {
+    "fg": "session.canvas",
+    "bg": "session.active",
+    "ratio": 6.383163022381089,
+    "min": 4.5,
+    "background": "#6f9b72"
+  },
+  {
+    "fg": "session.border",
+    "bg": "session.panel",
+    "ratio": 4.788231092640457,
+    "min": 3,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.focus",
+    "bg": "session.panel",
+    "ratio": 8.4006011519029,
+    "min": 3,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "session.active",
+    "bg": "session.panel",
+    "ratio": 6.060167327130323,
+    "min": 3,
+    "background": "#0c0f0e"
+  },
+  {
     "fg": "waybar.tasks",
     "bg": "bar over white",
     "ratio": 10.137096744743259,
