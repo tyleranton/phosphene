@@ -1,0 +1,9 @@
+{
+  "name": "Phosphene",
+  "version": "1.0.0",
+  "minAppVersion": "1.16.2",
+  "author": "Phosphene contributors",
+  "modes": [
+    "dark"
+  ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phosphene · Style guide</title>
+<style>
+/* tokens */
+*{box-sizing:border-box}
+:root{color-scheme:dark;--rule:1px solid var(--ph-semantic-rule);--gold:var(--ph-semantic-identity);--green:var(--ph-semantic-link)}
+body.ph{margin:0 auto;padding:4vw 5vw 9vw;max-width:1360px;background:var(--ph-surface-inset)}
+header,nav,.row,.bar,.swatches,.tabs{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:var(--rule);padding-bottom:2rem}
+h1,h2,h3,p{margin:0} h1{color:var(--ph-text-strong);font-size:clamp(1.8rem,4vw,3rem);font-weight:400;letter-spacing:-.05em}
+svg{width:3.5rem;height:auto;color:var(--green)}
+nav a{font-size:.875rem}
+em{color:var(--gold);font-style:normal}
+h2{margin:3rem 0 1.25rem;display:flex;gap:1rem;align-items:center}
+h2:before{content:'#';color:var(--ph-semantic-active)}
+h2:after{content:'';flex:1;border-top:var(--rule)}
+.ph .tabs button{border:0;padding:.4rem .8rem;font-size:.875rem}
+.tabs{gap:.4rem;margin-bottom:1rem}
+.sample{border:var(--rule);background:var(--ph-obsidian-sidebar)}
+.strip{display:flex;border-bottom:1px solid var(--ph-obsidian-divider);background:var(--ph-obsidian-top-bar);font-size:.8rem;color:var(--ph-obsidian-navigation)}
+.strip span,aside{width:21%;min-width:8rem;padding:.7rem 1.1rem}
+.strip b{font-weight:500;background:var(--ph-obsidian-active-tab);padding:.7rem 2rem .7rem 1rem;color:var(--ph-text-strong)}
+.split{display:flex}aside{border-right:1px solid var(--ph-obsidian-divider);font-size:.85rem;line-height:2.2;color:var(--ph-obsidian-navigation)}
+aside div{color:var(--green);background:var(--ph-obsidian-selection);box-shadow:inset 2px 0 var(--ph-semantic-active);padding-left:.7rem}
+article{padding:2rem clamp(1rem,4vw,4rem) 3rem;max-width:78ch}
+.note{flex:1;background:var(--ph-obsidian-note);line-height:var(--ph-obsidian-leading)}
+.note h3{font-size:var(--ph-obsidian-title-size);font-weight:var(--ph-obsidian-heading-weight);color:var(--ph-text-strong);border-bottom:var(--rule);margin:.8rem 0 1.2rem}
+.note a{color:var(--ph-obsidian-internal-link)}
+.site a{color:var(--ph-website-link)}
+.site small{color:var(--ph-website-metadata)}
+.note small{background:var(--ph-obsidian-breadcrumbs)}
+.note :focus-visible{outline-color:var(--ph-obsidian-focus)}
+.site :focus-visible{outline-color:var(--ph-website-focus)}
+.note a.external{color:var(--ph-obsidian-external-link)}
+.note a:hover,.site a:hover{color:var(--ph-text-strong)}
+.site{background:var(--ph-website-background);color:var(--ph-website-body);line-height:var(--ph-website-leading)}
+.site h3{font-size:2rem;color:var(--ph-website-heading);font-weight:400;margin-bottom:1.4rem}
+.bar{padding:1rem;background:var(--ph-waybar-base);font-size:var(--ph-waybar-size);font-weight:var(--ph-waybar-weight)}
+.bar b{border:1px solid var(--green);padding:2px 6px;color:var(--green)}
+.bar span{padding-left:1rem;border-left:var(--rule)}
+.terminal{background:var(--ph-ghostty-background);color:var(--ph-ghostty-foreground);padding:2rem}
+#ansi{display:grid;grid-template-columns:repeat(8,1fr);max-width:32rem;margin:1.5rem 0}
+#ansi i{height:2rem}
+[hidden]{display:none!important}
+#caption{display:block;margin-top:1rem}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1.5rem .8rem}
+.swatches .chip{border:0;text-align:left;padding:0;font-size:.875rem}
+.chip i{display:block;height:4.5rem;border:var(--rule);margin-bottom:.5rem}
+.chip small{display:block}
+#copy{color:var(--green);font-size:.85rem;min-height:1.6rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.grid p{margin:.7rem 0}.step{display:inline-block;height:.7rem;background:var(--green);margin-right:.8rem}
+details{margin-top:1rem}summary{cursor:pointer;color:var(--green)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.8rem}
+td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
+@media(max-width:650px){.grid{grid-template-columns:1fr}aside,.strip span{display:none}nav{gap:.65rem}.swatches{grid-template-columns:1fr 1fr}.terminal{padding:1rem}table{table-layout:fixed}.ph .tabs button{padding:.4rem}}
+</style>
+<body class="ph">
+<header><div class="row">
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <circle cx="32" cy="32" r="26" stroke-dasharray="32 8.84" transform="rotate(10 32 32)"/>
+  <circle cx="32" cy="32" r="17" stroke="var(--ph-text-secondary)"/>
+  <path d="M32 0v13m0 38v13M0 32h13m38 0h13" stroke="var(--ph-text-strong)"/>
+  <circle cx="32" cy="32" r="6" fill="var(--gold)" stroke="none"/>
+</svg>
+<h1>Phosphene</h1></div>
+<nav><a href="#surfaces">Surfaces</a><a href="#palette">Palette</a><a href="#type">Type &amp; space</a><a href="#contrast">Contrast</a></nav></header>
+<main>
+<h2 id="surfaces">Surfaces</h2>
+<div class="tabs" aria-label="Surface examples">
+<button aria-pressed="true" data-id="obsidian">Obsidian</button>
+<button aria-pressed="false" data-id="website">Website</button>
+<button aria-pressed="false" data-id="waybar">Waybar</button>
+<button aria-pressed="false" data-id="ghostty">Ghostty · draft</button>
+</div>
+<section class="sample" id="obsidian">
+<div class="strip"><span>Files</span><b>Field notes</b></div>
+<div class="split"><aside>› daily<br>› projects<br>⌄ notes<div>Field notes</div>› writing</aside>
+<div class="note"><article><small>notes <em>/</em> Field notes</small><h3>Field notes</h3>
+<p>The active tab joins the page. The sidebar and top bar share a lighter background.</p><br>
+<p>Compare the <a href="#palette">local palette</a> with the <a class="external" href="https://www.designtokens.org/tr/2025.10/format/">token specification ↗</a>.</p></article></div></div></section>
+<section hidden class="sample site" id="website"><article><h3>Night Ledger</h3><p>A journal of typography, printmaking and the small decisions that shape a page.</p><br><a href="#type">Reading in monospace →</a></article></section>
+<section hidden class="sample" id="waybar"><div class="bar">01　02 <b>03</b> APP editor
+<span style="color:var(--ph-waybar-tasks)">✓ 3</span><span style="color:var(--ph-waybar-idle-cpu)">CPU 2%</span><span style="color:var(--ph-waybar-low-usage)">MEM 30%</span><span style="color:var(--ph-waybar-medium-usage)">DSK 66%</span><span style="color:var(--ph-waybar-network)">NET ▅</span><span style="color:var(--ph-waybar-connected-bluetooth)">BT 70%</span></div></section>
+<section hidden class="sample terminal" id="ghostty"><span style="color:var(--ph-ghostty-cursor-color)">›</span> phosphene check<div id="ansi"></div><small>Provisional ANSI slots 0–15. Review against real terminal output before adopting.</small></section>
+<small id="caption"></small>
+<h2 id="palette">Palette</h2>
+<div id="copy" role="status">Select a swatch to copy its hex value.</div><div class="swatches"></div>
+<h2 id="type">Type &amp; space</h2>
+<div class="grid"><div><p class="ph-heading">Reading in monospace</p><p>Warm text carries the work. A small amount of green or gold draws attention.</p><small>JetBrains Mono · label, body, heading</small></div><div id="steps"></div></div>
+<h2 id="contrast">Contrast</h2>
+<p id="report"></p><details><summary>Inspect tested pairs</summary><table><thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Minimum</th></tr></thead><tbody></tbody></table></details>
+</main>
+<script>
+/* data */
+const $=selector=>document.querySelector(selector)
+const buttons=[...document.querySelectorAll('.tabs button')]
+const captions={
+ obsidian:'Note '+tokens['obsidian.note']+' · Sidebar '+tokens['obsidian.sidebar'],
+ website:'Reading surface '+tokens['website.background'],
+ waybar:'Example values · '+tokens['waybar.opacity']*100+'% opacity in GTK',
+ ghostty:'Draft only · opaque background'
+}
+for(const button of buttons) button.onclick=()=>{
+ for(const other of buttons){
+  other.setAttribute('aria-pressed',other===button)
+  $('#'+other.dataset.id).hidden=other!==button
+ }
+ $('#caption').textContent=captions[button.dataset.id]
+}
+buttons[0].click()
+for(let i=0;i<16;i++){
+ const cell=document.createElement('i')
+ cell.style.background=tokens['ghostty.ansi'+i]
+ cell.title=i+' · '+tokens['ghostty.ansi'+i]
+ $('#ansi').append(cell)
+}
+for(const [key,value] of Object.entries(tokens)){
+ if(key.startsWith('palette.')){
+  const chip=document.createElement('button')
+  chip.className='chip'
+  const swatch=document.createElement('i'),label=document.createElement('small')
+  swatch.style.background=value
+  label.textContent=value
+  chip.append(swatch,key.slice(8),label)
+  chip.onclick=async()=>{
+   try{await navigator.clipboard.writeText(value);$('#copy').textContent='Copied '+value+' · '+key}
+   catch{$('#copy').textContent=key+' · '+value}
+  }
+  $('.swatches').append(chip)
+ }
+ if(key.startsWith('spacing.')){
+  const p=document.createElement('p'), i=document.createElement('i')
+  i.className='step';i.style.width=value
+  p.append(i,key.slice(8)+' · '+value)
+  $('#steps').append(p)
+ }
+}
+$('#report').textContent=checks.length+' pairs passed. Text requires 4.5:1 and focus indicators require 3:1.'
+for(const row of checks){
+ const tr=$('tbody').insertRow()
+ for(const field of [row.fg,row.bg,row.ratio.toFixed(2)+':1',row.min+':1'])tr.insertCell().textContent=field
+ tr.cells[0].style.cssText='background:'+row.background+';color:'+tokens[row.fg]
+}
+</script>
+</body></html>

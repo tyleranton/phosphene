@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phosphene · Style guide</title>
+<style>
+:root {
+  --ph-palette-void: #050606;
+  --ph-palette-black: #080a09;
+  --ph-palette-panel: #0c0f0e;
+  --ph-palette-panel2: #111514;
+  --ph-palette-panel3: #171d1b;
+  --ph-palette-steel0: #222a28;
+  --ph-palette-steel1: #303a37;
+  --ph-palette-steel2: #46534f;
+  --ph-palette-ash: #77817d;
+  --ph-palette-ash2: #9aa39e;
+  --ph-palette-bone: #d7cfb0;
+  --ph-palette-paper: #eee4c8;
+  --ph-palette-gold: #d6a33a;
+  --ph-palette-gold-dim: #9f7629;
+  --ph-palette-hazard: #f2c94c;
+  --ph-palette-amber: #ffb347;
+  --ph-palette-phosphor: #9fdca5;
+  --ph-palette-phosphor-dim: #6f9b72;
+  --ph-palette-cyan: #74d7c1;
+  --ph-palette-blue-steel: #7f9aa0;
+  --ph-palette-emergency: #ff5048;
+  --ph-palette-blood: #b63834;
+  --ph-palette-nav-text: #acb6b0;
+  --ph-palette-sage: #acbfac;
+  --ph-palette-network: #9eb7bc;
+  --ph-surface-canvas: #080a09;
+  --ph-surface-inset: #050606;
+  --ph-surface-group: #0c0f0e;
+  --ph-surface-raised: #111514;
+  --ph-surface-selected: #171d1b;
+  --ph-text-body: #d7cfb0;
+  --ph-text-strong: #eee4c8;
+  --ph-text-secondary: #9aa39e;
+  --ph-semantic-rule: #303a37;
+  --ph-semantic-identity: #d6a33a;
+  --ph-semantic-focus: #d6a33a;
+  --ph-semantic-link: #9fdca5;
+  --ph-semantic-active: #6f9b72;
+  --ph-semantic-warning: #f2c94c;
+  --ph-semantic-error: #ff5048;
+  --ph-spacing-tight: 0.25rem;
+  --ph-spacing-related: 0.5rem;
+  --ph-spacing-group: 1rem;
+  --ph-spacing-section: 2rem;
+  --ph-radius-flat: 0px;
+  --ph-radius-small: 2px;
+  --ph-typography-heading-weight: 500;
+  --ph-typography-label-size: 0.875rem;
+  --ph-typography-body-size: 1rem;
+  --ph-typography-heading-size: 1.25rem;
+  --ph-typography-family: "JetBrains Mono", "Roboto Mono", monospace;
+  --ph-typography-label-weight: 400;
+  --ph-typography-label-leading: 1.5;
+  --ph-typography-body-weight: 400;
+  --ph-typography-body-leading: 1.65;
+  --ph-typography-heading-leading: 1.4;
+}
+:root {
+  --ph-website-background: #050606;
+  --ph-website-heading: #eee4c8;
+  --ph-website-body: #d7cfb0;
+  --ph-website-metadata: #9aa39e;
+  --ph-website-link: #9fdca5;
+  --ph-website-focus: #d6a33a;
+  --ph-website-leading: 1.75;
+  --ph-website-article-leading: 1.7;
+  --ph-website-rule: #303a37;
+  --ph-website-gold: #d6a33a;
+  --ph-website-marker: #6f9b72;
+  --ph-website-code-background: #0c0f0e;
+  --ph-website-label-size: 0.875rem;
+  --ph-website-body-size: 1rem;
+  --ph-website-heading-size: 1.25rem;
+  --ph-website-selection: #6f9b7252;
+}
+:root {
+  --ph-obsidian-note: #080a09;
+  --ph-obsidian-active-tab: #080a09;
+  --ph-obsidian-breadcrumbs: #080a09;
+  --ph-obsidian-sidebar: #0c0f0e;
+  --ph-obsidian-top-bar: #0c0f0e;
+  --ph-obsidian-ribbon: #0c0f0e;
+  --ph-obsidian-hover: #111514;
+  --ph-obsidian-selection: #171d1b;
+  --ph-obsidian-divider: #222a28;
+  --ph-obsidian-navigation: #acb6b0;
+  --ph-obsidian-status: #acbfac;
+  --ph-obsidian-internal-link: #9fdca5;
+  --ph-obsidian-external-link: #74d7c1;
+  --ph-obsidian-unresolved-link: #6f9b72;
+  --ph-obsidian-focus: #d6a33a;
+  --ph-obsidian-title-size: 1.875rem;
+  --ph-obsidian-h1-size: 1.625rem;
+  --ph-obsidian-h2-size: 1.3125rem;
+  --ph-obsidian-h3-size: 1.1875rem;
+  --ph-obsidian-heading-weight: 500;
+  --ph-obsidian-heading-spacing: 2rem;
+  --ph-obsidian-leading: 1.7;
+  --ph-obsidian-status-background: #0c0f0e;
+}
+:root {
+  --ph-ghostty-background: #080a09;
+  --ph-ghostty-foreground: #d7cfb0;
+  --ph-ghostty-selection-background: #171d1b;
+  --ph-ghostty-selection-foreground: #eee4c8;
+  --ph-ghostty-cursor-color: #9fdca5;
+  --ph-ghostty-cursor-text: #050606;
+  --ph-ghostty-ansi0: #77817d;
+  --ph-ghostty-ansi1: #ff5048;
+  --ph-ghostty-ansi2: #6f9b72;
+  --ph-ghostty-ansi3: #d6a33a;
+  --ph-ghostty-ansi4: #7f9aa0;
+  --ph-ghostty-ansi5: #acbfac;
+  --ph-ghostty-ansi6: #74d7c1;
+  --ph-ghostty-ansi7: #d7cfb0;
+  --ph-ghostty-ansi8: #9aa39e;
+  --ph-ghostty-ansi9: #ff5048;
+  --ph-ghostty-ansi10: #9fdca5;
+  --ph-ghostty-ansi11: #f2c94c;
+  --ph-ghostty-ansi12: #9eb7bc;
+  --ph-ghostty-ansi13: #acb6b0;
+  --ph-ghostty-ansi14: #74d7c1;
+  --ph-ghostty-ansi15: #eee4c8;
+  --ph-waybar-base: #050606;
+  --ph-waybar-tasks: #acbfac;
+  --ph-waybar-empty-tasks: #77817d;
+  --ph-waybar-idle-cpu: #acbfac;
+  --ph-waybar-low-usage: #9fdca5;
+  --ph-waybar-medium-usage: #ffb347;
+  --ph-waybar-high-usage: #f2c94c;
+  --ph-waybar-critical-usage: #ff5048;
+  --ph-waybar-connected-bluetooth: #9fdca5;
+  --ph-waybar-network: #9eb7bc;
+  --ph-waybar-workspace: #9aa39e;
+  --ph-waybar-empty-workspace: #77817d;
+  --ph-waybar-clock: #eee4c8;
+  --ph-waybar-opacity: 0.98;
+  --ph-waybar-size: 12px;
+  --ph-waybar-weight: 500;
+  --ph-waybar-disabled: #77817d;
+  --ph-waybar-disconnected: #ff5048;
+  --ph-waybar-critical-tint: #b63834;
+  --ph-waybar-critical-opacity: 0.18;
+  --ph-waybar-calendar-month: #d6a33a;
+  --ph-waybar-calendar-day: #d7cfb0;
+  --ph-waybar-calendar-week: #7f9aa0;
+  --ph-waybar-calendar-weekday: #9fdca5;
+  --ph-waybar-calendar-today: #f2c94c;
+  --ph-waybar-upload: #9fdca5;
+  --ph-waybar-download: #ff5048;
+}
+.ph {
+  font-family: var(--ph-typography-family);
+  font-size: var(--ph-typography-body-size);
+  font-weight: var(--ph-typography-body-weight);
+  line-height: var(--ph-typography-body-leading);
+  background: var(--ph-surface-canvas);
+  color: var(--ph-text-body);
+}
+.ph h2, .ph-heading {
+  font-size: var(--ph-typography-heading-size);
+  font-weight: var(--ph-typography-heading-weight);
+  line-height: var(--ph-typography-heading-leading);
+  color: var(--ph-text-strong);
+}
+.ph small, .ph-label {
+  font-size: var(--ph-typography-label-size);
+  font-weight: var(--ph-typography-label-weight);
+  line-height: var(--ph-typography-label-leading);
+  color: var(--ph-text-secondary);
+}
+
+.ph :focus-visible { outline: 2px solid var(--ph-semantic-focus); outline-offset: 2px; }
+.ph button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--ph-palette-ash);
+  border-radius: var(--ph-radius-small);
+  padding: var(--ph-spacing-tight) var(--ph-spacing-related);
+  cursor: pointer;
+}
+.ph button:hover { background: var(--ph-surface-raised); color: var(--ph-text-strong); }
+.ph button[aria-pressed=true] {
+  background: var(--ph-surface-selected);
+  color: var(--ph-semantic-link);
+  box-shadow: inset 2px 0 var(--ph-semantic-active);
+}
+
+.ph a {
+  color: var(--ph-semantic-link);
+  text-decoration: underline solid 1px;
+  text-underline-offset: .18em;
+}
+.ph a:hover { color: var(--ph-text-strong); }
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--rule:1px solid var(--ph-semantic-rule);--gold:var(--ph-semantic-identity);--green:var(--ph-semantic-link)}
+body.ph{margin:0 auto;padding:4vw 5vw 9vw;max-width:1360px;background:var(--ph-surface-inset)}
+header,nav,.row,.bar,.swatches,.tabs{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:var(--rule);padding-bottom:2rem}
+h1,h2,h3,p{margin:0} h1{color:var(--ph-text-strong);font-size:clamp(1.8rem,4vw,3rem);font-weight:400;letter-spacing:-.05em}
+svg{width:3.5rem;height:auto;color:var(--green)}
+nav a{font-size:.875rem}
+em{color:var(--gold);font-style:normal}
+h2{margin:3rem 0 1.25rem;display:flex;gap:1rem;align-items:center}
+h2:before{content:'#';color:var(--ph-semantic-active)}
+h2:after{content:'';flex:1;border-top:var(--rule)}
+.ph .tabs button{border:0;padding:.4rem .8rem;font-size:.875rem}
+.tabs{gap:.4rem;margin-bottom:1rem}
+.sample{border:var(--rule);background:var(--ph-obsidian-sidebar)}
+.strip{display:flex;border-bottom:1px solid var(--ph-obsidian-divider);background:var(--ph-obsidian-top-bar);font-size:.8rem;color:var(--ph-obsidian-navigation)}
+.strip span,aside{width:21%;min-width:8rem;padding:.7rem 1.1rem}
+.strip b{font-weight:500;background:var(--ph-obsidian-active-tab);padding:.7rem 2rem .7rem 1rem;color:var(--ph-text-strong)}
+.split{display:flex}aside{border-right:1px solid var(--ph-obsidian-divider);font-size:.85rem;line-height:2.2;color:var(--ph-obsidian-navigation)}
+aside div{color:var(--green);background:var(--ph-obsidian-selection);box-shadow:inset 2px 0 var(--ph-semantic-active);padding-left:.7rem}
+article{padding:2rem clamp(1rem,4vw,4rem) 3rem;max-width:78ch}
+.note{flex:1;background:var(--ph-obsidian-note);line-height:var(--ph-obsidian-leading)}
+.note h3{font-size:var(--ph-obsidian-title-size);font-weight:var(--ph-obsidian-heading-weight);color:var(--ph-text-strong);border-bottom:var(--rule);margin:.8rem 0 1.2rem}
+.note a{color:var(--ph-obsidian-internal-link)}
+.site a{color:var(--ph-website-link)}
+.site small{color:var(--ph-website-metadata)}
+.note small{background:var(--ph-obsidian-breadcrumbs)}
+.note :focus-visible{outline-color:var(--ph-obsidian-focus)}
+.site :focus-visible{outline-color:var(--ph-website-focus)}
+.note a.external{color:var(--ph-obsidian-external-link)}
+.note a:hover,.site a:hover{color:var(--ph-text-strong)}
+.site{background:var(--ph-website-background);color:var(--ph-website-body);line-height:var(--ph-website-leading)}
+.site h3{font-size:2rem;color:var(--ph-website-heading);font-weight:400;margin-bottom:1.4rem}
+.bar{padding:1rem;background:var(--ph-waybar-base);font-size:var(--ph-waybar-size);font-weight:var(--ph-waybar-weight)}
+.bar b{border:1px solid var(--green);padding:2px 6px;color:var(--green)}
+.bar span{padding-left:1rem;border-left:var(--rule)}
+.terminal{background:var(--ph-ghostty-background);color:var(--ph-ghostty-foreground);padding:2rem}
+#ansi{display:grid;grid-template-columns:repeat(8,1fr);max-width:32rem;margin:1.5rem 0}
+#ansi i{height:2rem}
+[hidden]{display:none!important}
+#caption{display:block;margin-top:1rem}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1.5rem .8rem}
+.swatches .chip{border:0;text-align:left;padding:0;font-size:.875rem}
+.chip i{display:block;height:4.5rem;border:var(--rule);margin-bottom:.5rem}
+.chip small{display:block}
+#copy{color:var(--green);font-size:.85rem;min-height:1.6rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.grid p{margin:.7rem 0}.step{display:inline-block;height:.7rem;background:var(--green);margin-right:.8rem}
+details{margin-top:1rem}summary{cursor:pointer;color:var(--green)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.8rem}
+td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
+@media(max-width:650px){.grid{grid-template-columns:1fr}aside,.strip span{display:none}nav{gap:.65rem}.swatches{grid-template-columns:1fr 1fr}.terminal{padding:1rem}table{table-layout:fixed}.ph .tabs button{padding:.4rem}}
+</style>
+<body class="ph">
+<header><div class="row">
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <circle cx="32" cy="32" r="26" stroke-dasharray="32 8.84" transform="rotate(10 32 32)"/>
+  <circle cx="32" cy="32" r="17" stroke="var(--ph-text-secondary)"/>
+  <path d="M32 0v13m0 38v13M0 32h13m38 0h13" stroke="var(--ph-text-strong)"/>
+  <circle cx="32" cy="32" r="6" fill="var(--gold)" stroke="none"/>
+</svg>
+<h1>Phosphene</h1></div>
+<nav><a href="#surfaces">Surfaces</a><a href="#palette">Palette</a><a href="#type">Type &amp; space</a><a href="#contrast">Contrast</a></nav></header>
+<main>
+<h2 id="surfaces">Surfaces</h2>
+<div class="tabs" aria-label="Surface examples">
+<button aria-pressed="true" data-id="obsidian">Obsidian</button>
+<button aria-pressed="false" data-id="website">Website</button>
+<button aria-pressed="false" data-id="waybar">Waybar</button>
+<button aria-pressed="false" data-id="ghostty">Ghostty · draft</button>
+</div>
+<section class="sample" id="obsidian">
+<div class="strip"><span>Files</span><b>Field notes</b></div>
+<div class="split"><aside>› daily<br>› projects<br>⌄ notes<div>Field notes</div>› writing</aside>
+<div class="note"><article><small>notes <em>/</em> Field notes</small><h3>Field notes</h3>
+<p>The active tab joins the page. The sidebar and top bar share a lighter background.</p><br>
+<p>Compare the <a href="#palette">local palette</a> with the <a class="external" href="https://www.designtokens.org/tr/2025.10/format/">token specification ↗</a>.</p></article></div></div></section>
+<section hidden class="sample site" id="website"><article><h3>Night Ledger</h3><p>A journal of typography, printmaking and the small decisions that shape a page.</p><br><a href="#type">Reading in monospace →</a></article></section>
+<section hidden class="sample" id="waybar"><div class="bar">01　02 <b>03</b> APP editor
+<span style="color:var(--ph-waybar-tasks)">✓ 3</span><span style="color:var(--ph-waybar-idle-cpu)">CPU 2%</span><span style="color:var(--ph-waybar-low-usage)">MEM 30%</span><span style="color:var(--ph-waybar-medium-usage)">DSK 66%</span><span style="color:var(--ph-waybar-network)">NET ▅</span><span style="color:var(--ph-waybar-connected-bluetooth)">BT 70%</span></div></section>
+<section hidden class="sample terminal" id="ghostty"><span style="color:var(--ph-ghostty-cursor-color)">›</span> phosphene check<div id="ansi"></div><small>Provisional ANSI slots 0–15. Review against real terminal output before adopting.</small></section>
+<small id="caption"></small>
+<h2 id="palette">Palette</h2>
+<div id="copy" role="status">Select a swatch to copy its hex value.</div><div class="swatches"></div>
+<h2 id="type">Type &amp; space</h2>
+<div class="grid"><div><p class="ph-heading">Reading in monospace</p><p>Warm text carries the work. A small amount of green or gold draws attention.</p><small>JetBrains Mono · label, body, heading</small></div><div id="steps"></div></div>
+<h2 id="contrast">Contrast</h2>
+<p id="report"></p><details><summary>Inspect tested pairs</summary><table><thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Minimum</th></tr></thead><tbody></tbody></table></details>
+</main>
+<script>
+const tokens = {"palette.void":"#050606","palette.black":"#080a09","palette.panel":"#0c0f0e","palette.panel2":"#111514","palette.panel3":"#171d1b","palette.steel0":"#222a28","palette.steel1":"#303a37","palette.steel2":"#46534f","palette.ash":"#77817d","palette.ash2":"#9aa39e","palette.bone":"#d7cfb0","palette.paper":"#eee4c8","palette.gold":"#d6a33a","palette.goldDim":"#9f7629","palette.hazard":"#f2c94c","palette.amber":"#ffb347","palette.phosphor":"#9fdca5","palette.phosphorDim":"#6f9b72","palette.cyan":"#74d7c1","palette.blueSteel":"#7f9aa0","palette.emergency":"#ff5048","palette.blood":"#b63834","palette.navText":"#acb6b0","palette.sage":"#acbfac","palette.network":"#9eb7bc","surface.canvas":"#080a09","surface.inset":"#050606","surface.group":"#0c0f0e","surface.raised":"#111514","surface.selected":"#171d1b","text.body":"#d7cfb0","text.strong":"#eee4c8","text.secondary":"#9aa39e","semantic.rule":"#303a37","semantic.identity":"#d6a33a","semantic.focus":"#d6a33a","semantic.link":"#9fdca5","semantic.active":"#6f9b72","semantic.warning":"#f2c94c","semantic.error":"#ff5048","spacing.tight":"0.25rem","spacing.related":"0.5rem","spacing.group":"1rem","spacing.section":"2rem","radius.flat":"0px","radius.small":"2px","obsidian.note":"#080a09","obsidian.activeTab":"#080a09","obsidian.breadcrumbs":"#080a09","obsidian.sidebar":"#0c0f0e","obsidian.topBar":"#0c0f0e","obsidian.ribbon":"#0c0f0e","obsidian.hover":"#111514","obsidian.selection":"#171d1b","obsidian.divider":"#222a28","obsidian.navigation":"#acb6b0","obsidian.status":"#acbfac","obsidian.internalLink":"#9fdca5","obsidian.externalLink":"#74d7c1","obsidian.unresolvedLink":"#6f9b72","obsidian.focus":"#d6a33a","obsidian.titleSize":"1.875rem","obsidian.h1Size":"1.625rem","obsidian.h2Size":"1.3125rem","obsidian.h3Size":"1.1875rem","typography.heading.weight":500,"obsidian.headingWeight":500,"obsidian.headingSpacing":"2rem","obsidian.leading":1.7,"obsidian.statusBackground":"#0c0f0e","ghostty.background":"#080a09","ghostty.foreground":"#d7cfb0","ghostty.selection-background":"#171d1b","ghostty.selection-foreground":"#eee4c8","ghostty.cursor-color":"#9fdca5","ghostty.cursor-text":"#050606","ghostty.ansi0":"#77817d","ghostty.ansi1":"#ff5048","ghostty.ansi2":"#6f9b72","ghostty.ansi3":"#d6a33a","ghostty.ansi4":"#7f9aa0","ghostty.ansi5":"#acbfac","ghostty.ansi6":"#74d7c1","ghostty.ansi7":"#d7cfb0","ghostty.ansi8":"#9aa39e","ghostty.ansi9":"#ff5048","ghostty.ansi10":"#9fdca5","ghostty.ansi11":"#f2c94c","ghostty.ansi12":"#9eb7bc","ghostty.ansi13":"#acb6b0","ghostty.ansi14":"#74d7c1","ghostty.ansi15":"#eee4c8","waybar.base":"#050606","waybar.tasks":"#acbfac","waybar.emptyTasks":"#77817d","waybar.idleCpu":"#acbfac","waybar.lowUsage":"#9fdca5","waybar.mediumUsage":"#ffb347","waybar.highUsage":"#f2c94c","waybar.criticalUsage":"#ff5048","waybar.connectedBluetooth":"#9fdca5","waybar.network":"#9eb7bc","waybar.workspace":"#9aa39e","waybar.emptyWorkspace":"#77817d","waybar.clock":"#eee4c8","waybar.opacity":0.98,"waybar.size":"12px","waybar.weight":500,"waybar.disabled":"#77817d","waybar.disconnected":"#ff5048","waybar.criticalTint":"#b63834","waybar.criticalOpacity":0.18,"waybar.calendarMonth":"#d6a33a","waybar.calendarDay":"#d7cfb0","waybar.calendarWeek":"#7f9aa0","waybar.calendarWeekday":"#9fdca5","waybar.calendarToday":"#f2c94c","waybar.upload":"#9fdca5","waybar.download":"#ff5048","website.background":"#050606","website.heading":"#eee4c8","website.body":"#d7cfb0","website.metadata":"#9aa39e","website.link":"#9fdca5","website.focus":"#d6a33a","website.leading":1.75,"website.articleLeading":1.7,"website.rule":"#303a37","website.gold":"#d6a33a","website.marker":"#6f9b72","website.codeBackground":"#0c0f0e","typography.label.size":"0.875rem","website.labelSize":"0.875rem","typography.body.size":"1rem","website.bodySize":"1rem","typography.heading.size":"1.25rem","website.headingSize":"1.25rem","typography.family":"\"JetBrains Mono\", \"Roboto Mono\", monospace","typography.label.weight":400,"typography.label.leading":1.5,"typography.body.weight":400,"typography.body.leading":1.65,"typography.heading.leading":1.4}, checks = [{"fg":"website.body","bg":"website.background","ratio":12.985255548759476,"min":4.5,"background":"#050606"},{"fg":"website.heading","bg":"website.background","ratio":16.004534178211454,"min":4.5,"background":"#050606"},{"fg":"website.metadata","bg":"website.background","ratio":7.831466382941416,"min":4.5,"background":"#050606"},{"fg":"website.link","bg":"website.background","ratio":12.804917414181455,"min":4.5,"background":"#050606"},{"fg":"website.focus","bg":"website.background","ratio":8.848337635586446,"min":3,"background":"#050606"},{"fg":"text.body","bg":"obsidian.note","ratio":12.708368092481194,"min":4.5,"background":"#080a09"},{"fg":"text.strong","bg":"obsidian.note","ratio":15.663265980532655,"min":4.5,"background":"#080a09"},{"fg":"obsidian.internalLink","bg":"obsidian.note","ratio":12.531875347558062,"min":4.5,"background":"#080a09"},{"fg":"obsidian.externalLink","bg":"obsidian.note","ratio":11.565652198352444,"min":4.5,"background":"#080a09"},{"fg":"obsidian.unresolvedLink","bg":"obsidian.note","ratio":6.247053435192754,"min":4.5,"background":"#080a09"},{"fg":"obsidian.navigation","bg":"obsidian.sidebar","ratio":9.238006083163542,"min":4.5,"background":"#0c0f0e"},{"fg":"obsidian.focus","bg":"obsidian.sidebar","ratio":8.4006011519029,"min":3,"background":"#0c0f0e"},{"fg":"obsidian.navigation","bg":"obsidian.hover","ratio":8.825984826164106,"min":4.5,"background":"#111514"},{"fg":"obsidian.focus","bg":"obsidian.hover","ratio":8.02592871555691,"min":3,"background":"#111514"},{"fg":"obsidian.navigation","bg":"obsidian.selection","ratio":8.20211388977432,"min":4.5,"background":"#171d1b"},{"fg":"obsidian.focus","bg":"obsidian.selection","ratio":7.458610307266792,"min":3,"background":"#171d1b"},{"fg":"obsidian.status","bg":"obsidian.statusBackground","ratio":9.907484884848198,"min":4.5,"background":"#0c0f0e"},{"fg":"semantic.link","bg":"obsidian.selection","ratio":10.793766348268859,"min":4.5,"background":"#171d1b"},{"fg":"ghostty.foreground","bg":"ghostty.background","ratio":12.708368092481194,"min":4.5,"background":"#080a09"},{"fg":"ghostty.selection-foreground","bg":"ghostty.selection-background","ratio":13.49084862048214,"min":4.5,"background":"#171d1b"},{"fg":"waybar.tasks","bg":"bar over white","ratio":10.137096744743259,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.emptyTasks","bg":"bar over white","ratio":4.899201198531804,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.idleCpu","bg":"bar over white","ratio":10.137096744743259,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.lowUsage","bg":"bar over white","ratio":12.438718346079593,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.mediumUsage","bg":"bar over white","ratio":11.0650774172117,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.highUsage","bg":"bar over white","ratio":12.419648800480402,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.criticalUsage","bg":"critical tint","ratio":5.428206266733095,"min":4.5,"background":"#291312"},{"fg":"waybar.connectedBluetooth","bg":"bar over white","ratio":12.438718346079593,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.network","bg":"bar over white","ratio":9.340573697122194,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.workspace","bg":"bar over white","ratio":7.60749963653132,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.emptyWorkspace","bg":"bar over white","ratio":4.899201198531804,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.clock","bg":"bar over white","ratio":15.546831460427851,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.disabled","bg":"bar over white","ratio":4.899201198531804,"min":4.5,"background":"#0a0b0b"},{"fg":"waybar.disconnected","bg":"bar over white","ratio":6.093277288676129,"min":4.5,"background":"#0a0b0b"}];
+const $=selector=>document.querySelector(selector)
+const buttons=[...document.querySelectorAll('.tabs button')]
+const captions={
+ obsidian:'Note '+tokens['obsidian.note']+' · Sidebar '+tokens['obsidian.sidebar'],
+ website:'Reading surface '+tokens['website.background'],
+ waybar:'Example values · '+tokens['waybar.opacity']*100+'% opacity in GTK',
+ ghostty:'Draft only · opaque background'
+}
+for(const button of buttons) button.onclick=()=>{
+ for(const other of buttons){
+  other.setAttribute('aria-pressed',other===button)
+  $('#'+other.dataset.id).hidden=other!==button
+ }
+ $('#caption').textContent=captions[button.dataset.id]
+}
+buttons[0].click()
+for(let i=0;i<16;i++){
+ const cell=document.createElement('i')
+ cell.style.background=tokens['ghostty.ansi'+i]
+ cell.title=i+' · '+tokens['ghostty.ansi'+i]
+ $('#ansi').append(cell)
+}
+for(const [key,value] of Object.entries(tokens)){
+ if(key.startsWith('palette.')){
+  const chip=document.createElement('button')
+  chip.className='chip'
+  const swatch=document.createElement('i'),label=document.createElement('small')
+  swatch.style.background=value
+  label.textContent=value
+  chip.append(swatch,key.slice(8),label)
+  chip.onclick=async()=>{
+   try{await navigator.clipboard.writeText(value);$('#copy').textContent='Copied '+value+' · '+key}
+   catch{$('#copy').textContent=key+' · '+value}
+  }
+  $('.swatches').append(chip)
+ }
+ if(key.startsWith('spacing.')){
+  const p=document.createElement('p'), i=document.createElement('i')
+  i.className='step';i.style.width=value
+  p.append(i,key.slice(8)+' · '+value)
+  $('#steps').append(p)
+ }
+}
+$('#report').textContent=checks.length+' pairs passed. Text requires 4.5:1 and focus indicators require 3:1.'
+for(const row of checks){
+ const tr=$('tbody').insertRow()
+ for(const field of [row.fg,row.bg,row.ratio.toFixed(2)+':1',row.min+':1'])tr.insertCell().textContent=field
+ tr.cells[0].style.cssText='background:'+row.background+';color:'+tokens[row.fg]
+}
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+.ph a {
+  color: var(--ph-semantic-link);
+  text-decoration: underline solid 1px;
+  text-underline-offset: .18em;
+}
+.ph a:hover { color: var(--ph-text-strong); }

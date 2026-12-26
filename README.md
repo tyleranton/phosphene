@@ -1,0 +1,77 @@
+# Phosphene
+
+A local design system for warm, dark, monospace interfaces. Open [the style guide](dist/index.html) in a browser. It works offline. The [design guide](DESIGN.md) explains the visual decisions.
+
+## Work locally
+
+From the project root, run `nix develop`. The shell provides Node 24 and adds `bin/` to PATH. There are no npm dependencies to install. With Node 22 or later already available, use `./bin/phosphene` directly.
+
+| Command | Effect |
+| --- | --- |
+| `phosphene build` | Validate the sources and regenerate the files in `dist/`. |
+| `phosphene check` | Recompute the expected output in memory and fail on invalid tokens, failed contrast checks or stale files. |
+| `phosphene preview` | Build and open the local style guide. Add `--no-open` to print its URL without launching a browser. |
+| `npm test` | Run the regression tests and check generated output. |
+
+These commands operate within this project. They do not install themes, edit consumer checkouts, reload apps or activate Home Manager.
+
+## Change a decision once
+
+1. Start with the narrowest relevant token. For example, change `obsidian.note` in [the Obsidian mapping](tokens/surfaces/obsidian.tokens.json) to another color reference. The active tab and breadcrumbs follow automatically. The website stays independent.
+2. Run `phosphene preview`. Inspect the affected example, adjacent colors and interaction states. The examples use sample content and approximate native layouts.
+3. Run `npm test` and review the source and generated changes together. Keep `dist/` with its sources so a consumer can use the output without a build tool.
+4. Adopt the changed variables in the intended application as a separate change. Review its native rendering before promoting a draft.
+
+## Sources and outputs
+
+- [Palette](tokens/palette.tokens.json) defines the swatches. [Semantic roles](tokens/semantic.tokens.json) assign meaning. [Type](tokens/typography.tokens.json) and [spacing](tokens/spacing.tokens.json) provide shared defaults. [Surface mappings](tokens/surfaces/) record local roles.
+- [Components](components/) provides opt-in web styles. Load `dist/phosphene.css` and put `class="ph"` on a container. The file includes the shared variables. Add a surface stylesheet when using application roles.
+- [Adapters](adapters/) emit CSS custom properties for the website and Obsidian, GTK color definitions for Waybar, installable Obsidian and Waybar styles, and an experimental Ghostty theme. [The preview](preview/index.html) uses the generated values.
+- [Contrast results](dist/contrast.json) contain raw ratios for selected pairs. The checks use 4.5 for regular text and 3 for focus outlines. Waybar checks include the brightest wallpaper behind its translucent background and the critical-state tint. See [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+
+| Target | Output | Scope |
+| --- | --- | --- |
+| Website | `website.css` | Browser variables and matching values in `website.json`. |
+| Obsidian | `obsidian/` | Native package plus separate web variables in `obsidian.css`. |
+| Waybar | `waybar.css` | GTK definitions plus the complete stylesheet and Pango colors under `waybar/`. |
+| Ghostty | `ghostty-draft.conf` | Provisional opaque palette. Review ANSI pairings, selections and transparency in context before adoption. |
+
+## Consumers
+
+Create an ignored `phosphene.local.json` with only the targets you use. Website and Waybar take an absolute checkout root and two relative output paths. If upgrading from a directory-only setting, keep the same root and specify the existing filenames.
+
+```json
+{
+  "website": { "root": "/path/to/site", "css": "assets/phosphene.css", "json": "data/phosphene.json" },
+  "obsidian": "/path/to/vault",
+  "waybar": { "root": "/path/to/bar", "css": "style.css", "json": "colors.json" }
+}
+```
+
+Run `phosphene diff <target>` before and after each update. Use `phosphene sync website`, `phosphene sync waybar` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
+
+Every update verifies the generated build first. The command adopts matching files without rewriting them, backs up changed files under `.local/<target>/backup-*` and replaces each file atomically. It refuses unfamiliar edits based on hashes from the last update. Reconcile those edits with the sources before retrying. After an interruption, compare again and restore the original files from the printed backup if needed. Keep both generated files with each consumer checkout. Building or deploying a consumer requires no access to this project.
+
+### Website
+
+Load the stylesheet in the browser and use the JSON for build-time colors. Keep logos, artwork colors and content in the website project. Restart the development server and compare representative pages and social cards at desktop and mobile widths.
+
+### Waybar
+
+The [GTK template](integrations/waybar/style.css.tmpl) supplies styling. The JSON supplies Pango colors. Keep module settings, thresholds and commands in the consumer. Compare the rendered configuration and stylesheet before reloading, then check the running bar.
+
+### Obsidian
+
+The [surface tokens](tokens/surfaces/obsidian.tokens.json) and [native templates](integrations/obsidian/) own the theme. The generated package in `dist/obsidian/` contains the complete theme and manifest. Select Phosphene in Appearance if needed. Inspect Live Preview and Reading view, links, callouts and heading scale. Verify the note, tab and breadcrumbs match each other in both window focus states.
+
+The adapter expands `{{palette.bone}}` to a value and `{{ref obsidian.note}}` to its native CSS variable when available. The `em` filter sizes headings relative to the editor font. The `rgb` filter emits channels for callouts.
+
+## Token format
+
+The generator implements a small subset of [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/format/) including inherited types, dot-path aliases, opaque sRGB colors, dimensions in px or rem, font families, numeric font weights and numbers. Names use ASCII letters, digits, hyphens or underscores and start with a letter. Use globally unique paths. The optional hex fallback must agree with the rounded sRGB components. Application opacity is a separate numeric token. The checker validates this subset and selected design relationships. It is not a general DTCG conformance suite.
+
+The guide uses the local JetBrains Mono installation when available. Font fallbacks can change wrapping. The approved application mappings are the reference for new exports. An older installed theme can help identify supported settings, but its visual choices require review.
+
+## License
+
+Phosphene is available under the [MIT License](LICENSE). The author's personal logos, wordmarks and wallpapers remain reserved, including artwork in earlier revisions.

@@ -1,0 +1,19 @@
+/* Native Pele/Mermaid diagrams use the same paper, phosphor and gold roles
+   as the site’s pre-rendered architecture diagrams. */
+.theme-dark .mermaid {
+  --pele-bg: var(--ph-void);
+  --pele-fg: var(--ph-paper);
+  --pele-muted: var(--ph-muted);
+  --pele-line: var(--ph-gold);
+  --pele-surface: var(--ph-void);
+  --pele-surface-alt: var(--ph-panel-raised);
+  --pele-border: var(--ph-marker);
+  --pele-accent: var(--ph-green);
+  --pele-radius: {{radius.small}};
+  --pele-font: var(--font-text-theme);
+  --pele-font-mono: var(--font-monospace-theme);
+}
+.theme-dark .mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}

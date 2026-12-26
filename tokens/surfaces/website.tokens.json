@@ -1,0 +1,55 @@
+{
+  "$type": "color",
+  "website": {
+    "background": {
+      "$value": "{surface.inset}"
+    },
+    "heading": {
+      "$value": "{text.strong}"
+    },
+    "body": {
+      "$value": "{text.body}"
+    },
+    "metadata": {
+      "$value": "{text.secondary}"
+    },
+    "link": {
+      "$value": "{semantic.link}"
+    },
+    "focus": {
+      "$value": "{semantic.focus}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": 1.75
+    },
+    "articleLeading": {
+      "$type": "number",
+      "$value": 1.7
+    },
+    "rule": {
+      "$value": "{semantic.rule}"
+    },
+    "gold": {
+      "$value": "{semantic.identity}"
+    },
+    "marker": {
+      "$value": "{palette.phosphorDim}"
+    },
+    "codeBackground": {
+      "$value": "{surface.group}"
+    },
+    "labelSize": {
+      "$type": "dimension",
+      "$value": "{typography.label.size}"
+    },
+    "bodySize": {
+      "$type": "dimension",
+      "$value": "{typography.body.size}"
+    },
+    "headingSize": {
+      "$type": "dimension",
+      "$value": "{typography.heading.size}"
+    }
+  }
+}

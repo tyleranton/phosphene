@@ -1,0 +1,25 @@
+:root {
+  --ph-obsidian-note: #080a09;
+  --ph-obsidian-active-tab: #080a09;
+  --ph-obsidian-breadcrumbs: #080a09;
+  --ph-obsidian-sidebar: #0c0f0e;
+  --ph-obsidian-top-bar: #0c0f0e;
+  --ph-obsidian-ribbon: #0c0f0e;
+  --ph-obsidian-hover: #111514;
+  --ph-obsidian-selection: #171d1b;
+  --ph-obsidian-divider: #222a28;
+  --ph-obsidian-navigation: #acb6b0;
+  --ph-obsidian-status: #acbfac;
+  --ph-obsidian-internal-link: #9fdca5;
+  --ph-obsidian-external-link: #74d7c1;
+  --ph-obsidian-unresolved-link: #6f9b72;
+  --ph-obsidian-focus: #d6a33a;
+  --ph-obsidian-title-size: 1.875rem;
+  --ph-obsidian-h1-size: 1.625rem;
+  --ph-obsidian-h2-size: 1.3125rem;
+  --ph-obsidian-h3-size: 1.1875rem;
+  --ph-obsidian-heading-weight: 500;
+  --ph-obsidian-heading-spacing: 2rem;
+  --ph-obsidian-leading: 1.7;
+  --ph-obsidian-status-background: #0c0f0e;
+}

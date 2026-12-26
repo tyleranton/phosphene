@@ -1,0 +1,44 @@
+/* Keep the title rule neutral. */
+.theme-dark .inline-title {
+  letter-spacing: -.035em;
+  padding-bottom: .52em;
+  border-bottom: 1px solid {{ref semantic.rule}};
+}
+.theme-dark .markdown-rendered :is(h1, h2, h3),
+.theme-dark .cm-s-obsidian :is(.cm-header-1, .cm-header-2, .cm-header-3) {
+  letter-spacing: -.025em;
+}
+/* Heading markers are decorative and only added to rendered text.
+   In the editor, keep Obsidian's real Markdown syntax and cursor geometry. */
+.theme-dark .markdown-rendered :is(h2, h3)::before {
+  content: "#";
+  content: "#" / "";
+  color: var(--ph-marker);
+  font-weight: 400;
+  margin-inline-end: .6em;
+}
+/* Use inline rules on plain headings without an explicit HR.
+   Notes with their own --- keep the original rule rather than a duplicate. */
+.theme-dark .markdown-rendered :is(.el-h2, .el-h3):not(:has(+ .el-hr)) > :is(h2, h3):not(:has(a, code, img)) {
+  display: flex;
+  align-items: center;
+}
+.theme-dark .markdown-rendered :is(.el-h2, .el-h3):not(:has(+ .el-hr)) > :is(h2, h3):not(:has(a, code, img))::after {
+  content: "";
+  flex: 1 1 2rem;
+  margin-inline-start: .8em;
+  border-top: 1px solid {{ref semantic.rule}};
+}
+.theme-dark .cm-s-obsidian .cm-formatting-header {
+  color: var(--ph-marker);
+}
+.theme-dark .markdown-rendered :is(a.internal-link, a.external-link),
+.theme-dark .cm-s-obsidian :is(.cm-hmd-internal-link, .cm-link, .cm-url) {
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code {
+  color: var(--ph-amber);
+}

@@ -1,0 +1,102 @@
+:root {
+  --ph-palette-void: #050606;
+  --ph-palette-black: #080a09;
+  --ph-palette-panel: #0c0f0e;
+  --ph-palette-panel2: #111514;
+  --ph-palette-panel3: #171d1b;
+  --ph-palette-steel0: #222a28;
+  --ph-palette-steel1: #303a37;
+  --ph-palette-steel2: #46534f;
+  --ph-palette-ash: #77817d;
+  --ph-palette-ash2: #9aa39e;
+  --ph-palette-bone: #d7cfb0;
+  --ph-palette-paper: #eee4c8;
+  --ph-palette-gold: #d6a33a;
+  --ph-palette-gold-dim: #9f7629;
+  --ph-palette-hazard: #f2c94c;
+  --ph-palette-amber: #ffb347;
+  --ph-palette-phosphor: #9fdca5;
+  --ph-palette-phosphor-dim: #6f9b72;
+  --ph-palette-cyan: #74d7c1;
+  --ph-palette-blue-steel: #7f9aa0;
+  --ph-palette-emergency: #ff5048;
+  --ph-palette-blood: #b63834;
+  --ph-palette-nav-text: #acb6b0;
+  --ph-palette-sage: #acbfac;
+  --ph-palette-network: #9eb7bc;
+  --ph-surface-canvas: #080a09;
+  --ph-surface-inset: #050606;
+  --ph-surface-group: #0c0f0e;
+  --ph-surface-raised: #111514;
+  --ph-surface-selected: #171d1b;
+  --ph-text-body: #d7cfb0;
+  --ph-text-strong: #eee4c8;
+  --ph-text-secondary: #9aa39e;
+  --ph-semantic-rule: #303a37;
+  --ph-semantic-identity: #d6a33a;
+  --ph-semantic-focus: #d6a33a;
+  --ph-semantic-link: #9fdca5;
+  --ph-semantic-active: #6f9b72;
+  --ph-semantic-warning: #f2c94c;
+  --ph-semantic-error: #ff5048;
+  --ph-spacing-tight: 0.25rem;
+  --ph-spacing-related: 0.5rem;
+  --ph-spacing-group: 1rem;
+  --ph-spacing-section: 2rem;
+  --ph-radius-flat: 0px;
+  --ph-radius-small: 2px;
+  --ph-typography-heading-weight: 500;
+  --ph-typography-label-size: 0.875rem;
+  --ph-typography-body-size: 1rem;
+  --ph-typography-heading-size: 1.25rem;
+  --ph-typography-family: "JetBrains Mono", "Roboto Mono", monospace;
+  --ph-typography-label-weight: 400;
+  --ph-typography-label-leading: 1.5;
+  --ph-typography-body-weight: 400;
+  --ph-typography-body-leading: 1.65;
+  --ph-typography-heading-leading: 1.4;
+}
+.ph {
+  font-family: var(--ph-typography-family);
+  font-size: var(--ph-typography-body-size);
+  font-weight: var(--ph-typography-body-weight);
+  line-height: var(--ph-typography-body-leading);
+  background: var(--ph-surface-canvas);
+  color: var(--ph-text-body);
+}
+.ph h2, .ph-heading {
+  font-size: var(--ph-typography-heading-size);
+  font-weight: var(--ph-typography-heading-weight);
+  line-height: var(--ph-typography-heading-leading);
+  color: var(--ph-text-strong);
+}
+.ph small, .ph-label {
+  font-size: var(--ph-typography-label-size);
+  font-weight: var(--ph-typography-label-weight);
+  line-height: var(--ph-typography-label-leading);
+  color: var(--ph-text-secondary);
+}
+
+.ph :focus-visible { outline: 2px solid var(--ph-semantic-focus); outline-offset: 2px; }
+.ph button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--ph-palette-ash);
+  border-radius: var(--ph-radius-small);
+  padding: var(--ph-spacing-tight) var(--ph-spacing-related);
+  cursor: pointer;
+}
+.ph button:hover { background: var(--ph-surface-raised); color: var(--ph-text-strong); }
+.ph button[aria-pressed=true] {
+  background: var(--ph-surface-selected);
+  color: var(--ph-semantic-link);
+  box-shadow: inset 2px 0 var(--ph-semantic-active);
+}
+
+.ph a {
+  color: var(--ph-semantic-link);
+  text-decoration: underline solid 1px;
+  text-underline-offset: .18em;
+}
+.ph a:hover { color: var(--ph-text-strong); }

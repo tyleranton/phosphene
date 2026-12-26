@@ -1,0 +1,186 @@
+/* Phosphene for Waybar */
+
+@define-color void        {{palette.void}};
+@define-color black       {{palette.black}};
+@define-color panel       {{palette.panel}};
+@define-color panel2      {{palette.panel2}};
+@define-color panel3      {{palette.panel3}};
+@define-color steel0      {{palette.steel0}};
+@define-color steel1      {{palette.steel1}};
+@define-color steel2      {{palette.steel2}};
+@define-color ash         {{palette.ash}};
+@define-color ash2        {{palette.ash2}};
+@define-color sage        {{palette.sage}};
+@define-color bone        {{palette.bone}};
+@define-color paper       {{palette.paper}};
+@define-color hazard      {{palette.hazard}};
+@define-color amber       {{palette.amber}};
+@define-color phosphor    {{palette.phosphor}};
+@define-color phosphorDim {{palette.phosphorDim}};
+@define-color cyan        {{palette.cyan}};
+@define-color blueSteel   {{palette.network}};
+@define-color emergency   {{palette.emergency}};
+@define-color blood       {{palette.blood}};
+
+* {
+  border: none;
+  border-radius: 0;
+  color: @bone;
+  font-family: "JetBrains Mono", monospace;
+  font-size: {{waybar.size}};
+  font-weight: {{waybar.weight}};
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  background-color: alpha({{ref waybar.base}}, {{waybar.opacity}});
+  border-bottom: 1px solid alpha(@steel1, 0.86);
+}
+
+tooltip {
+  background-color: @black;
+  border: 1px solid @steel1;
+  border-radius: 2px;
+  padding: 8px;
+}
+
+tooltip label {
+  color: @bone;
+}
+
+#workspaces {
+  background-color: transparent;
+  margin: 0 8px;
+}
+
+#workspaces button {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: {{ref waybar.workspace}};
+  margin: 5px 2px;
+  padding: 0 6px;
+  min-width: 0;
+}
+
+#workspaces button:hover {
+  background-color: alpha(@black, 0.72);
+  border-color: alpha(@steel1, 0.75);
+  color: @bone;
+}
+
+#workspaces button.empty {
+  color: {{ref waybar.emptyWorkspace}};
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  background-color: alpha(@black, 0.96);
+  border-color: alpha(@phosphorDim, 0.9);
+  color: @phosphor;
+}
+
+#workspaces button.urgent {
+  background-color: alpha(@black, 0.96);
+  border-color: @emergency;
+  color: @emergency;
+}
+
+#window {
+  background-color: alpha(@black, 0.64);
+  border: 1px solid alpha(@steel1, 0.82);
+  border-radius: 2px;
+  margin: 5px 0;
+  padding: 0 8px;
+}
+
+#custom-tasks,
+#cpu,
+#memory,
+#disk,
+#network,
+#bluetooth,
+#tray,
+#clock {
+  background-color: transparent;
+  border-left: 1px solid alpha(@steel1, 0.82);
+  color: {{ref waybar.idleCpu}};
+  margin: 0;
+  padding: 0 11px;
+}
+
+#custom-tasks {
+  color: {{ref waybar.tasks}};
+}
+
+#custom-tasks.empty {
+  color: {{ref waybar.emptyTasks}};
+}
+
+#cpu.low,
+#memory.low,
+#disk.low {
+  color: {{ref waybar.lowUsage}};
+}
+
+#cpu.medium,
+#memory.medium,
+#disk.medium {
+  color: {{ref waybar.mediumUsage}};
+}
+
+#cpu.high,
+#memory.high,
+#disk.high {
+  color: {{ref waybar.highUsage}};
+}
+
+#cpu.critical,
+#memory.critical,
+#disk.critical {
+  background-color: alpha({{ref waybar.criticalTint}}, {{waybar.criticalOpacity}});
+  color: {{ref waybar.criticalUsage}};
+}
+
+#network {
+  color: {{ref waybar.network}};
+}
+
+#network.disconnected {
+  color: {{ref waybar.disconnected}};
+}
+
+#bluetooth {
+  color: @ash2;
+}
+
+#bluetooth.connected {
+  color: {{ref waybar.connectedBluetooth}};
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: {{ref waybar.disabled}};
+}
+
+#tray {
+  padding-left: 9px;
+  padding-right: 9px;
+}
+
+#tray menu {
+  background-color: @black;
+  border: 1px solid @steel1;
+  color: @bone;
+}
+
+#clock {
+  color: {{ref waybar.clock}};
+  padding-right: 14px;
+}
+
+window#waybar.empty #window {
+  background-color: transparent;
+  border-color: transparent;
+}

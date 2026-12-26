@@ -1,0 +1,46 @@
+/* Keep the sidebar continuous and keep the note one step darker. */
+.theme-dark :is(.workspace-ribbon, .mod-sidedock) {
+  --background-secondary: {{ref obsidian.sidebar}};
+  --background-secondary-alt: {{ref obsidian.sidebar}};
+  --ribbon-background: {{ref obsidian.ribbon}};
+  --ribbon-background-collapsed: {{ref obsidian.ribbon}};
+  --divider-color: {{ref obsidian.divider}};
+}
+.theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] {
+  --background-primary: {{ref obsidian.note}};
+  background-color: var(--background-primary);
+}
+.theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  background-color: {{ref obsidian.breadcrumbs}};
+}
+.theme-dark .mod-sidedock .mod-top .workspace-tab-header.is-active {
+  background-color: {{ref obsidian.sidebar}};
+}
+.theme-dark .mod-root .workspace-tab-header.is-active {
+  background-color: {{ref obsidian.activeTab}};
+  border-radius: 0;
+  box-shadow: none;
+}
+.theme-dark .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.theme-dark .status-bar {
+  font-weight: 500;
+}
+.theme-dark .nav-file-title.is-active {
+  box-shadow: inset 2px 0 var(--ph-marker);
+}
+.theme-dark .view-header-breadcrumb-separator {
+  color: var(--ph-gold);
+}
+.theme-dark .callout {
+  border-left: 2px solid rgb(var(--callout-color));
+}
+.theme-dark :is(button, a, .clickable-icon, [role="button"]):focus-visible {
+  outline: 2px solid {{ref obsidian.focus}};
+  outline-offset: 2px;
+}
+
+.theme-dark :is(.nav-file-title, .nav-folder-title, .workspace-tab-header):focus-visible {
+  outline: 2px solid {{ref obsidian.focus}};
+  outline-offset: -2px;
+}
+

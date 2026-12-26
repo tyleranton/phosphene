@@ -1,0 +1,308 @@
+/* Phosphene — terminal clarity, editorial hierarchy.
+ * Shared Phosphene palette for dark mode.
+ * void / paper / bone for the canvas; phosphor for links and state;
+ * gold for identity, focus and metadata; steel for structural rules.
+ */
+body.theme-dark {
+  --ph-void: #050606;
+  --ph-black: #080a09;
+  --ph-panel: #0c0f0e;
+  --ph-panel-raised: #111514;
+  --ph-panel-hover: #171d1b;
+  --ph-steel: #222a28;
+  --ph-rule: #303a37;
+  --ph-steel-strong: #46534f;
+  --ph-ash: #77817d;
+  --ph-muted: #9aa39e;
+  --ph-nav-text: #acb6b0;
+  --ph-sage: #acbfac;
+  --ph-bone: #d7cfb0;
+  --ph-paper: #eee4c8;
+  --ph-gold: #d6a33a;
+  --ph-marker: #6f9b72;
+  --ph-green: #9fdca5;
+  --ph-amber: #ffb347;
+  --ph-cyan: #74d7c1;
+  --ph-blue-steel: #7f9aa0;
+  --ph-emergency: #ff5048;
+
+  /* Native Obsidian palette; use the app's token system wherever possible. */
+  --color-base-00: var(--ph-void);
+  --color-base-05: var(--ph-black);
+  --color-base-10: var(--ph-panel);
+  --color-base-20: var(--ph-black);
+  --color-base-25: var(--ph-panel-raised);
+  --color-base-30: var(--ph-steel);
+  --color-base-35: var(--ph-rule);
+  --color-base-40: var(--ph-steel-strong);
+  --color-base-50: var(--ph-ash);
+  --color-base-60: var(--ph-muted);
+  --color-base-70: var(--ph-sage);
+  --color-base-100: var(--ph-bone);
+  --background-primary: var(--ph-void);
+  --background-primary-alt: var(--ph-panel);
+  --background-secondary: var(--ph-black);
+  --background-secondary-alt: var(--ph-panel);
+  --background-modifier-border: var(--ph-steel);
+  --background-modifier-border-hover: var(--ph-rule);
+  --background-modifier-border-focus: var(--ph-gold);
+  --background-modifier-hover: var(--ph-panel-raised);
+  --background-modifier-active-hover: var(--ph-panel-hover);
+  --background-modifier-form-field: var(--ph-panel);
+  --text-normal: var(--ph-bone);
+  --text-muted: var(--ph-muted);
+  --text-faint: var(--ph-ash);
+
+  --font-interface-theme: "JetBrains Mono", "Roboto Mono", monospace;
+  --font-text-theme: var(--font-interface-theme);
+  --font-monospace-theme: var(--font-interface-theme);
+  --line-height-normal: 1.7;
+  --radius-s: 1px;
+  --radius-m: 2px;
+  --radius-l: 2px;
+  --radius-xl: 2px;
+  --input-radius: 2px;
+  --button-radius: 2px;
+  --shadow-s: none;
+  --shadow-l: none;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
+  /* Interactive state. Green links and completion; amber keyboard focus. */
+  --accent-h: 126;
+  --accent-s: 18%;
+  --accent-l: 52%;
+  --color-accent-1: var(--ph-marker);
+  --color-accent-2: var(--ph-green);
+  --text-on-accent: var(--ph-void);
+  --text-on-accent-inverted: var(--ph-paper);
+  --text-accent: var(--ph-green);
+  --text-accent-hover: var(--ph-paper);
+  --text-selection: #6f9b7252;
+  --text-highlight-bg: #d6a33a40;
+  --caret-color: var(--ph-green);
+  --interactive-normal: var(--ph-panel-raised);
+  --interactive-hover: var(--ph-panel-hover);
+  --interactive-accent: var(--ph-marker);
+  --interactive-accent-hover: var(--ph-green);
+  --checkbox-radius: 1px;
+  --checkbox-color: var(--ph-marker);
+  --checkbox-color-hover: var(--ph-green);
+  --checkbox-border-color: var(--ph-ash);
+  --checkbox-border-color-hover: var(--ph-green);
+  --checklist-done-color: var(--ph-muted);
+
+  /* Quiet shell: crisp dividers, local context kept distinct from content. */
+  --nav-item-color: var(--ph-nav-text);
+  --nav-item-color-hover: var(--ph-paper);
+  --nav-item-color-active: var(--ph-green);
+  --nav-item-background-active: var(--ph-panel-hover);
+  --nav-item-background-hover: var(--ph-panel-raised);
+  --nav-heading-color: var(--ph-nav-text);
+  --tab-text-color-focused-active: var(--ph-paper);
+  --tab-text-color-focused-active-current: var(--ph-paper);
+  --tab-radius: 0;
+  --tab-curve: 0;
+  --tab-background-active: var(--ph-panel-hover);
+  --status-bar-background: var(--ph-panel);
+  --status-bar-radius: 0;
+  --status-bar-text-color: var(--ph-sage);
+  --titlebar-background: var(--ph-panel);
+  --titlebar-background-focused: var(--ph-panel);
+  --vault-profile-color: var(--ph-gold);
+  --graph-node: var(--ph-muted);
+  --graph-node-focused: var(--ph-green);
+  --graph-node-tag: var(--ph-gold);
+  --graph-node-attachment: var(--ph-blue-steel);
+  --graph-line: var(--ph-rule);
+  --graph-node-unresolved: var(--ph-ash);
+
+  /* The site's title then body hierarchy, without coloring whole headings gold. */
+  --inline-title-color: var(--ph-paper);
+  --inline-title-size: 1.875em;
+  --inline-title-weight: 500;
+  --inline-title-line-height: 1.24;
+  --inline-title-margin-bottom: 1em;
+  --h1-size: 1.625em;
+  --h2-size: 1.3125em;
+  --h3-size: 1.1875em;
+  --h1-color: var(--ph-paper);
+  --h2-color: var(--ph-paper);
+  --h3-color: var(--ph-paper);
+  --h4-color: var(--ph-bone);
+  --h5-color: var(--ph-muted);
+  --h6-color: var(--ph-muted);
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --heading-spacing: 2rem;
+  --hr-color: var(--ph-rule);
+  --hr-thickness: 1px;
+  --bold-color: var(--ph-paper);
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --link-color: var(--ph-green);
+  --link-color-hover: var(--ph-paper);
+  --link-external-color: var(--ph-cyan);
+  --link-external-color-hover: var(--ph-paper);
+  --link-unresolved-color: var(--ph-marker);
+  --link-unresolved-opacity: 1;
+  --tag-color: var(--ph-green);
+  --tag-color-hover: var(--ph-paper);
+  --tag-background: var(--ph-panel-raised);
+  --tag-radius: 1px;
+  --list-marker-color: var(--ph-marker);
+  --blockquote-border-color: var(--ph-marker);
+  --blockquote-color: var(--ph-muted);
+
+  /* Data views and code: use the same restrained palette as the shell. */
+  --metadata-label-text-color: var(--ph-muted);
+  --metadata-property-background-hover: var(--ph-panel);
+  --metadata-property-background-active: var(--ph-panel-raised);
+  --metadata-input-text-color: var(--ph-bone);
+  --table-header-background: var(--ph-panel);
+  --table-header-color: var(--ph-paper);
+  --table-border-color: var(--ph-rule);
+  --bases-table-header-color: var(--ph-sage);
+  --bases-table-cell-background-active: var(--ph-panel-raised);
+  --bases-table-cell-background-hover: var(--ph-panel);
+  --code-background: var(--ph-panel);
+  --code-normal: var(--ph-bone);
+  --code-comment: var(--ph-muted);
+  --code-function: var(--ph-cyan);
+  --code-keyword: var(--ph-gold);
+  --code-value: var(--ph-amber);
+  --code-string: var(--ph-green);
+  --code-property: var(--ph-paper);
+  --code-tag: var(--ph-blue-steel);
+  --code-operator: var(--ph-muted);
+
+  /* Callout variables need RGB channels, not hex strings, for Obsidian's rgba(). */
+  --callout-default: 127, 154, 160;
+  --callout-info: 127, 154, 160;
+  --callout-todo: 159, 220, 165;
+  --callout-important: 214, 163, 58;
+  --callout-summary: 172, 191, 172;
+  --callout-example: 127, 154, 160;
+  --callout-tip: 159, 220, 165;
+  --callout-success: 159, 220, 165;
+  --callout-warning: 242, 201, 76;
+  --callout-question: 255, 179, 71;
+  --callout-error: 255, 80, 72;
+  --callout-fail: 255, 80, 72;
+  --callout-bug: 255, 80, 72;
+  --callout-radius: 2px;
+}
+
+/* Keep the title rule neutral. */
+.theme-dark .inline-title {
+  letter-spacing: -.035em;
+  padding-bottom: .52em;
+  border-bottom: 1px solid var(--ph-rule);
+}
+.theme-dark .markdown-rendered :is(h1, h2, h3),
+.theme-dark .cm-s-obsidian :is(.cm-header-1, .cm-header-2, .cm-header-3) {
+  letter-spacing: -.025em;
+}
+/* Heading markers are decorative and only added to rendered text.
+   In the editor, keep Obsidian's real Markdown syntax and cursor geometry. */
+.theme-dark .markdown-rendered :is(h2, h3)::before {
+  content: "#";
+  content: "#" / "";
+  color: var(--ph-marker);
+  font-weight: 400;
+  margin-inline-end: .6em;
+}
+/* Use inline rules on plain headings without an explicit HR.
+   Notes with their own --- keep the original rule rather than a duplicate. */
+.theme-dark .markdown-rendered :is(.el-h2, .el-h3):not(:has(+ .el-hr)) > :is(h2, h3):not(:has(a, code, img)) {
+  display: flex;
+  align-items: center;
+}
+.theme-dark .markdown-rendered :is(.el-h2, .el-h3):not(:has(+ .el-hr)) > :is(h2, h3):not(:has(a, code, img))::after {
+  content: "";
+  flex: 1 1 2rem;
+  margin-inline-start: .8em;
+  border-top: 1px solid var(--ph-rule);
+}
+.theme-dark .cm-s-obsidian .cm-formatting-header {
+  color: var(--ph-marker);
+}
+.theme-dark .markdown-rendered :is(a.internal-link, a.external-link),
+.theme-dark .cm-s-obsidian :is(.cm-hmd-internal-link, .cm-link, .cm-url) {
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code {
+  color: var(--ph-amber);
+}
+/* Keep the sidebar continuous and keep the note one step darker. */
+.theme-dark :is(.workspace-ribbon, .mod-sidedock) {
+  --background-secondary: var(--ph-panel);
+  --background-secondary-alt: var(--ph-panel);
+  --ribbon-background: var(--ph-panel);
+  --ribbon-background-collapsed: var(--ph-panel);
+  --divider-color: var(--ph-steel);
+}
+.theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] {
+  --background-primary: var(--ph-black);
+  background-color: var(--background-primary);
+}
+.theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  background-color: var(--ph-black);
+}
+.theme-dark .mod-sidedock .mod-top .workspace-tab-header.is-active {
+  background-color: var(--ph-panel);
+}
+.theme-dark .mod-root .workspace-tab-header.is-active {
+  background-color: var(--ph-black);
+  border-radius: 0;
+  box-shadow: none;
+}
+.theme-dark .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.theme-dark .status-bar {
+  font-weight: 500;
+}
+.theme-dark .nav-file-title.is-active {
+  box-shadow: inset 2px 0 var(--ph-marker);
+}
+.theme-dark .view-header-breadcrumb-separator {
+  color: var(--ph-gold);
+}
+.theme-dark .callout {
+  border-left: 2px solid rgb(var(--callout-color));
+}
+.theme-dark :is(button, a, .clickable-icon, [role="button"]):focus-visible {
+  outline: 2px solid var(--ph-gold);
+  outline-offset: 2px;
+}
+
+.theme-dark :is(.nav-file-title, .nav-folder-title, .workspace-tab-header):focus-visible {
+  outline: 2px solid var(--ph-gold);
+  outline-offset: -2px;
+}
+
+/* Native Pele/Mermaid diagrams use the same paper, phosphor and gold roles
+   as the site’s pre-rendered architecture diagrams. */
+.theme-dark .mermaid {
+  --pele-bg: var(--ph-void);
+  --pele-fg: var(--ph-paper);
+  --pele-muted: var(--ph-muted);
+  --pele-line: var(--ph-gold);
+  --pele-surface: var(--ph-void);
+  --pele-surface-alt: var(--ph-panel-raised);
+  --pele-border: var(--ph-marker);
+  --pele-accent: var(--ph-green);
+  --pele-radius: 2px;
+  --pele-font: var(--font-text-theme);
+  --pele-font-mono: var(--font-monospace-theme);
+}
+.theme-dark .mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}

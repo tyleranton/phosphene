@@ -1,0 +1,16 @@
+.ph :focus-visible { outline: 2px solid var(--ph-semantic-focus); outline-offset: 2px; }
+.ph button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--ph-palette-ash);
+  border-radius: var(--ph-radius-small);
+  padding: var(--ph-spacing-tight) var(--ph-spacing-related);
+  cursor: pointer;
+}
+.ph button:hover { background: var(--ph-surface-raised); color: var(--ph-text-strong); }
+.ph button[aria-pressed=true] {
+  background: var(--ph-surface-selected);
+  color: var(--ph-semantic-link);
+  box-shadow: inset 2px 0 var(--ph-semantic-active);
+}

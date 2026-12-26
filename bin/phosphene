@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+import {fileURLToPath,pathToFileURL} from 'node:url'
+import {spawnSync} from 'node:child_process'
+import {readFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {compile,publish} from '../lib/build.js'
+import {syncTarget} from '../lib/sync.js'
+
+process.chdir(fileURLToPath(new URL('../',import.meta.url)))
+const [command='help', ...args]=process.argv.slice(2)
+const usage='phosphene build | check | preview [--no-open] | diff (obsidian|website|waybar) | install obsidian | sync (website|waybar)'
+
+function run() {
+  if(['help','--help','-h'].includes(command)) return console.log(usage)
+  const target=args[0]
+  const consumers={install:['obsidian'],sync:['website','waybar'],diff:['obsidian','website','waybar']}
+  const transfer=Object.hasOwn(consumers,command)
+  if(transfer) {
+    if(args.length!==1 || !consumers[command].includes(target)) throw Error(usage)
+  } else if(!['build','check','preview'].includes(command) ||
+    (args.length && !(command==='preview' && args.join(' ')==='--no-open'))) throw Error(usage)
+  const {files,summary}=compile()
+  if(transfer) {
+    const local=JSON.parse(readFileSync('phosphene.local.json','utf8'))
+    const write=command!=='diff'
+    if(write) publish(files,false)
+    const {differences,backup}=syncTarget(files,target,local[target],write)
+    if(!differences.length) console.log(target+' matches Phosphene. No consumer files changed.')
+    else if(write) console.log('Installed '+differences.join(', ')+(backup?' • Backup '+backup:''))
+    else {
+      console.log(target+' differs: '+differences.join(', '))
+      process.exitCode=1
+    }
+    return
+  }
+  publish(files,command!=='check')
+  console.log(summary+' · '+(command==='check'?'outputs current':'built dist/'))
+  if(command==='preview') {
+    const url=pathToFileURL(resolve('dist/index.html')).href
+    console.log(url)
+    if(!args.includes('--no-open')) {
+      const result=spawnSync(process.platform==='darwin'?'open':'xdg-open',[url])
+      if(result.status!==0) throw Error('Open the printed URL in a browser.')
+    }
+  }
+}
+try { run() } catch(e) { console.error(e.message); process.exitCode=1 }

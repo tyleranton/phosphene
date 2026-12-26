@@ -1,0 +1,94 @@
+{
+  "$type": "color",
+  "waybar": {
+    "base": {
+      "$value": "{surface.inset}",
+      "$description": "GTK composites this color using waybar.opacity."
+    },
+    "tasks": {
+      "$value": "{palette.sage}"
+    },
+    "emptyTasks": {
+      "$value": "{palette.ash}"
+    },
+    "idleCpu": {
+      "$value": "{palette.sage}"
+    },
+    "lowUsage": {
+      "$value": "{palette.phosphor}"
+    },
+    "mediumUsage": {
+      "$value": "{palette.amber}"
+    },
+    "highUsage": {
+      "$value": "{palette.hazard}"
+    },
+    "criticalUsage": {
+      "$value": "{palette.emergency}"
+    },
+    "connectedBluetooth": {
+      "$value": "{palette.phosphor}"
+    },
+    "network": {
+      "$value": "{palette.network}"
+    },
+    "workspace": {
+      "$value": "{palette.ash2}"
+    },
+    "emptyWorkspace": {
+      "$value": "{palette.ash}"
+    },
+    "clock": {
+      "$value": "{palette.paper}"
+    },
+    "opacity": {
+      "$type": "number",
+      "$value": 0.98
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": 500
+    },
+    "disabled": {
+      "$value": "{palette.ash}"
+    },
+    "disconnected": {
+      "$value": "{semantic.error}"
+    },
+    "criticalTint": {
+      "$value": "{palette.blood}"
+    },
+    "criticalOpacity": {
+      "$type": "number",
+      "$value": 0.18
+    },
+    "calendarMonth": {
+      "$value": "{semantic.identity}"
+    },
+    "calendarDay": {
+      "$value": "{text.body}"
+    },
+    "calendarWeek": {
+      "$value": "{palette.blueSteel}"
+    },
+    "calendarWeekday": {
+      "$value": "{semantic.link}"
+    },
+    "calendarToday": {
+      "$value": "{semantic.warning}"
+    },
+    "upload": {
+      "$value": "{semantic.link}"
+    },
+    "download": {
+      "$value": "{semantic.error}"
+    }
+  }
+}

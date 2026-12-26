@@ -1,0 +1,54 @@
+{
+  "$type": "color",
+  "surface": {
+    "canvas": {
+      "$value": "{palette.black}"
+    },
+    "inset": {
+      "$value": "{palette.void}"
+    },
+    "group": {
+      "$value": "{palette.panel}"
+    },
+    "raised": {
+      "$value": "{palette.panel2}"
+    },
+    "selected": {
+      "$value": "{palette.panel3}"
+    }
+  },
+  "text": {
+    "body": {
+      "$value": "{palette.bone}"
+    },
+    "strong": {
+      "$value": "{palette.paper}"
+    },
+    "secondary": {
+      "$value": "{palette.ash2}"
+    }
+  },
+  "semantic": {
+    "rule": {
+      "$value": "{palette.steel1}"
+    },
+    "identity": {
+      "$value": "{palette.gold}"
+    },
+    "focus": {
+      "$value": "{palette.gold}"
+    },
+    "link": {
+      "$value": "{palette.phosphor}"
+    },
+    "active": {
+      "$value": "{palette.phosphorDim}"
+    },
+    "warning": {
+      "$value": "{palette.hazard}"
+    },
+    "error": {
+      "$value": "{palette.emergency}"
+    }
+  }
+}

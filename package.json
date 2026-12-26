@@ -1,0 +1,14 @@
+{
+  "name": "phosphene",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "phosphene": "bin/phosphene" },
+  "scripts": {
+    "build": "bin/phosphene build",
+    "check": "bin/phosphene check",
+    "preview": "bin/phosphene preview",
+    "test": "node --test && bin/phosphene check"
+  }
+}

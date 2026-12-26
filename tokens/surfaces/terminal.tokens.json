@@ -1,0 +1,72 @@
+{
+  "$type": "color",
+  "ghostty": {
+    "$description": "Draft derived from Phosphene. ANSI slots are provisional pending review.",
+    "background": {
+      "$value": "{surface.canvas}"
+    },
+    "foreground": {
+      "$value": "{text.body}"
+    },
+    "selection-background": {
+      "$value": "{surface.selected}"
+    },
+    "selection-foreground": {
+      "$value": "{text.strong}"
+    },
+    "cursor-color": {
+      "$value": "{semantic.link}"
+    },
+    "cursor-text": {
+      "$value": "{surface.inset}"
+    },
+    "ansi0": {
+      "$value": "{palette.ash}"
+    },
+    "ansi1": {
+      "$value": "{palette.emergency}"
+    },
+    "ansi2": {
+      "$value": "{palette.phosphorDim}"
+    },
+    "ansi3": {
+      "$value": "{palette.gold}"
+    },
+    "ansi4": {
+      "$value": "{palette.blueSteel}"
+    },
+    "ansi5": {
+      "$value": "{palette.sage}"
+    },
+    "ansi6": {
+      "$value": "{palette.cyan}"
+    },
+    "ansi7": {
+      "$value": "{palette.bone}"
+    },
+    "ansi8": {
+      "$value": "{palette.ash2}"
+    },
+    "ansi9": {
+      "$value": "{palette.emergency}"
+    },
+    "ansi10": {
+      "$value": "{palette.phosphor}"
+    },
+    "ansi11": {
+      "$value": "{palette.hazard}"
+    },
+    "ansi12": {
+      "$value": "{palette.network}"
+    },
+    "ansi13": {
+      "$value": "{palette.navText}"
+    },
+    "ansi14": {
+      "$value": "{palette.cyan}"
+    },
+    "ansi15": {
+      "$value": "{palette.paper}"
+    }
+  }
+}

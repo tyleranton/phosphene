@@ -1,0 +1,240 @@
+[
+  {
+    "fg": "website.body",
+    "bg": "website.background",
+    "ratio": 12.985255548759476,
+    "min": 4.5,
+    "background": "#050606"
+  },
+  {
+    "fg": "website.heading",
+    "bg": "website.background",
+    "ratio": 16.004534178211454,
+    "min": 4.5,
+    "background": "#050606"
+  },
+  {
+    "fg": "website.metadata",
+    "bg": "website.background",
+    "ratio": 7.831466382941416,
+    "min": 4.5,
+    "background": "#050606"
+  },
+  {
+    "fg": "website.link",
+    "bg": "website.background",
+    "ratio": 12.804917414181455,
+    "min": 4.5,
+    "background": "#050606"
+  },
+  {
+    "fg": "website.focus",
+    "bg": "website.background",
+    "ratio": 8.848337635586446,
+    "min": 3,
+    "background": "#050606"
+  },
+  {
+    "fg": "text.body",
+    "bg": "obsidian.note",
+    "ratio": 12.708368092481194,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "text.strong",
+    "bg": "obsidian.note",
+    "ratio": 15.663265980532655,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "obsidian.internalLink",
+    "bg": "obsidian.note",
+    "ratio": 12.531875347558062,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "obsidian.externalLink",
+    "bg": "obsidian.note",
+    "ratio": 11.565652198352444,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "obsidian.unresolvedLink",
+    "bg": "obsidian.note",
+    "ratio": 6.247053435192754,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "obsidian.navigation",
+    "bg": "obsidian.sidebar",
+    "ratio": 9.238006083163542,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "obsidian.focus",
+    "bg": "obsidian.sidebar",
+    "ratio": 8.4006011519029,
+    "min": 3,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "obsidian.navigation",
+    "bg": "obsidian.hover",
+    "ratio": 8.825984826164106,
+    "min": 4.5,
+    "background": "#111514"
+  },
+  {
+    "fg": "obsidian.focus",
+    "bg": "obsidian.hover",
+    "ratio": 8.02592871555691,
+    "min": 3,
+    "background": "#111514"
+  },
+  {
+    "fg": "obsidian.navigation",
+    "bg": "obsidian.selection",
+    "ratio": 8.20211388977432,
+    "min": 4.5,
+    "background": "#171d1b"
+  },
+  {
+    "fg": "obsidian.focus",
+    "bg": "obsidian.selection",
+    "ratio": 7.458610307266792,
+    "min": 3,
+    "background": "#171d1b"
+  },
+  {
+    "fg": "obsidian.status",
+    "bg": "obsidian.statusBackground",
+    "ratio": 9.907484884848198,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "semantic.link",
+    "bg": "obsidian.selection",
+    "ratio": 10.793766348268859,
+    "min": 4.5,
+    "background": "#171d1b"
+  },
+  {
+    "fg": "ghostty.foreground",
+    "bg": "ghostty.background",
+    "ratio": 12.708368092481194,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "ghostty.selection-foreground",
+    "bg": "ghostty.selection-background",
+    "ratio": 13.49084862048214,
+    "min": 4.5,
+    "background": "#171d1b"
+  },
+  {
+    "fg": "waybar.tasks",
+    "bg": "bar over white",
+    "ratio": 10.137096744743259,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.emptyTasks",
+    "bg": "bar over white",
+    "ratio": 4.899201198531804,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.idleCpu",
+    "bg": "bar over white",
+    "ratio": 10.137096744743259,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.lowUsage",
+    "bg": "bar over white",
+    "ratio": 12.438718346079593,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.mediumUsage",
+    "bg": "bar over white",
+    "ratio": 11.0650774172117,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.highUsage",
+    "bg": "bar over white",
+    "ratio": 12.419648800480402,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.criticalUsage",
+    "bg": "critical tint",
+    "ratio": 5.428206266733095,
+    "min": 4.5,
+    "background": "#291312"
+  },
+  {
+    "fg": "waybar.connectedBluetooth",
+    "bg": "bar over white",
+    "ratio": 12.438718346079593,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.network",
+    "bg": "bar over white",
+    "ratio": 9.340573697122194,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.workspace",
+    "bg": "bar over white",
+    "ratio": 7.60749963653132,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.emptyWorkspace",
+    "bg": "bar over white",
+    "ratio": 4.899201198531804,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.clock",
+    "bg": "bar over white",
+    "ratio": 15.546831460427851,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.disabled",
+    "bg": "bar over white",
+    "ratio": 4.899201198531804,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  },
+  {
+    "fg": "waybar.disconnected",
+    "bg": "bar over white",
+    "ratio": 6.093277288676129,
+    "min": 4.5,
+    "background": "#0a0b0b"
+  }
+]

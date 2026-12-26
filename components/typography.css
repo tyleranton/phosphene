@@ -1,0 +1,20 @@
+.ph {
+  font-family: var(--ph-typography-family);
+  font-size: var(--ph-typography-body-size);
+  font-weight: var(--ph-typography-body-weight);
+  line-height: var(--ph-typography-body-leading);
+  background: var(--ph-surface-canvas);
+  color: var(--ph-text-body);
+}
+.ph h2, .ph-heading {
+  font-size: var(--ph-typography-heading-size);
+  font-weight: var(--ph-typography-heading-weight);
+  line-height: var(--ph-typography-heading-leading);
+  color: var(--ph-text-strong);
+}
+.ph small, .ph-label {
+  font-size: var(--ph-typography-label-size);
+  font-weight: var(--ph-typography-label-weight);
+  line-height: var(--ph-typography-label-leading);
+  color: var(--ph-text-secondary);
+}
