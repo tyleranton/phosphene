@@ -65,3 +65,17 @@ test('check detects stale output without writing over it',t=>{
   writeFileSync(join(dir,'website.css'),'changed')
   assert.throws(()=>publish(files,false,dir),/Stale/)
 })
+
+test('GTK separates toolkit syntax and checks selected labels',()=>{
+  const {files}=compile()
+  const base=JSON.parse(files['gtk/base16.json'])
+  assert.equal(Object.keys(base).length,16)
+  for(const hex of Object.values(base)) assert.match(hex,/^[0-9a-f]{6}$/)
+  assert.equal(base.base0D,'6f9b72')
+  assert.doesNotMatch(files['gtk/gtk3.css'],/:root|--accent/)
+  assert.match(files['gtk/gtk3.css'],/@define-color theme_selected_fg_color #9fdca5;/)
+  assert.match(files['gtk/gtk4.css'],/--accent-bg-color:#6f9b72;/)
+  const entries=load()
+  entries.get('gtk.selection').value='{palette.phosphorDim}'
+  assert.throws(()=>check(entries,resolve(entries)),/gtk.selectedText/)
+})

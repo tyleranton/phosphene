@@ -17,7 +17,7 @@ nix develop -c env TMPDIR=/tmp node .agents/skills/verify-phosphene/verify.mjs
 
 Inspect the printed evidence directory. Keep `run.txt` and the relevant before and after PNGs together. Require a zero exit, the final PASS line and the following observations.
 
-- The browser URL and response hash match the fresh scratch build. Clicking Website, Waybar, Ghostty and Obsidian selects exactly one corresponding visible sample. Inspect the changed surface for clipping and unexpected visual differences.
+- The browser URL and response hash match the fresh scratch build. Clicking Website, Waybar, Ghostty, GTK and Obsidian selects exactly one corresponding visible sample. Inspect the changed surface for clipping and unexpected visual differences.
 - In the scratch copy the note changes from black to void. The selected tab and breadcrumb follow it while the surrounding sidebar and strip stay fixed. The example pins the approved colors. Revisit those expectations only for an intentional change to this baseline.
 - The real CLI reports drift, installs the new theme, then reports a clean diff. The helper compares the vault files and backup directly. A simulated local edit must survive a rejected install.
 
@@ -25,4 +25,4 @@ The helper removes its temporary checkout, npm dependency and vault on exit. Evi
 
 ## Other targets
 
-For website, Ghostty or Waybar output, follow the [consumer checks](../../../README.md#consumers) for the affected target. Use a disposable consumer for write tests. A clean diff verifies file equality only. Check the actual host separately for rendering changes, including editor and reading modes in Obsidian, browser routes and cards on the consumer website, ANSI colors, cursor and selection in Ghostty at the configured opacity, or the loaded stylesheet and evaluated config on Waybar. Keep live installation separate from verification.
+For website, Ghostty, GTK or Waybar output, follow the [consumer checks](../../../README.md#consumers) for the affected target. Use a disposable consumer for write tests. A clean diff verifies file equality only. Check the actual host separately for rendering changes, including editor and reading modes in Obsidian, browser routes and cards on the consumer website, ANSI colors, cursor and selection in Ghostty at the configured opacity, the selected filename in Thunar and slider states in Volume Control for GTK, or the loaded stylesheet and evaluated config on Waybar. Keep live installation separate from verification.

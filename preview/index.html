@@ -41,6 +41,16 @@ article{padding:2rem clamp(1rem,4vw,4rem) 3rem;max-width:78ch}
 .bar{padding:1rem;background:var(--ph-waybar-base);font-size:var(--ph-waybar-size);font-weight:var(--ph-waybar-weight)}
 .bar b{border:1px solid var(--green);padding:2px 6px;color:var(--green)}
 .bar span{padding-left:1rem;border-left:var(--rule)}
+.gtk{font:1rem/1.5 Roboto,sans-serif;color:var(--ph-gtk-body);background:var(--ph-gtk-content)}
+.gtk .location{background:var(--ph-gtk-chrome);padding:.7rem 1rem;border-bottom:var(--rule)}
+.gtk .location div{background:var(--ph-gtk-raised);padding:.25rem .75rem;border-radius:.45rem}
+.gtk .places{background:var(--ph-gtk-chrome);color:var(--ph-gtk-secondary);padding:1rem 3rem 2rem 1rem;line-height:2}
+.gtk .files{flex:1;padding:1rem}
+.gtk .files span{display:inline-block;padding:.5rem .9rem;border-radius:.45rem}
+.gtk .selected{color:var(--ph-gtk-selected-text);background:var(--ph-gtk-selection)}
+.gtk .sound{border-top:var(--rule);padding:1rem}
+.gtk input{accent-color:var(--ph-gtk-accent);vertical-align:middle;width:min(18rem,50%)}
+.gtk input:focus-visible{outline:2px solid var(--ph-gtk-focus)}
 .terminal{background:var(--ph-ghostty-background);color:var(--ph-ghostty-foreground);padding:2rem}
 #ansi{display:grid;grid-template-columns:repeat(8,1fr);max-width:32rem;margin:1.5rem 0}
 #ansi i{height:2rem}
@@ -75,6 +85,7 @@ td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
 <button aria-pressed="false" data-id="website">Website</button>
 <button aria-pressed="false" data-id="waybar">Waybar</button>
 <button aria-pressed="false" data-id="ghostty">Ghostty</button>
+<button aria-pressed="false" data-id="gtk">GTK</button>
 </div>
 <section class="sample" id="obsidian">
 <div class="strip"><span>Files</span><b>Field notes</b></div>
@@ -86,6 +97,12 @@ td,th{padding:.55rem;border-bottom:var(--rule);overflow-wrap:anywhere}
 <section hidden class="sample" id="waybar"><div class="bar">01　02 <b>03</b> APP editor
 <span style="color:var(--ph-waybar-tasks)">✓ 3</span><span style="color:var(--ph-waybar-idle-cpu)">CPU 2%</span><span style="color:var(--ph-waybar-low-usage)">MEM 30%</span><span style="color:var(--ph-waybar-medium-usage)">DSK 66%</span><span style="color:var(--ph-waybar-network)">NET ▅</span><span style="color:var(--ph-waybar-connected-bluetooth)">BT 70%</span></div></section>
 <section hidden class="sample terminal" id="ghostty"><span style="color:var(--ph-ghostty-cursor-color)">›</span> phosphene <span style="background:var(--ph-ghostty-selection-background);color:var(--ph-ghostty-selection-foreground)">check</span><span style="background:var(--ph-ghostty-cursor-color);color:var(--ph-ghostty-cursor-text)">&nbsp;</span><div id="ansi"></div><small>ANSI colors 0–15 · Opacity follows your terminal settings.</small></section>
+<section hidden class="sample gtk" id="gtk">
+<div class="location"><div>Projects</div></div>
+<div class="split"><div class="places">Places<br>Home<br>Recent<br>Trash</div>
+<div class="files"><span class="selected">Archive</span><span>Design</span><span>Notes</span></div></div>
+<div class="sound"><label>System Sounds <input type="range" value="65"></label></div>
+</section>
 <small id="caption"></small>
 <h2 id="palette">Palette</h2>
 <div id="copy" role="status">Select a swatch to copy its hex value.</div><div class="swatches"></div>
@@ -102,6 +119,7 @@ const captions={
  obsidian:'Note '+tokens['obsidian.note']+' · Sidebar '+tokens['obsidian.sidebar'],
  website:'Reading surface '+tokens['website.background'],
  waybar:'Example values · '+tokens['waybar.opacity']*100+'% opacity in GTK',
+ gtk:'GTK 3 selection and GTK 4 controls · Browser approximation',
  ghostty:'Opaque preview · Minimum contrast '+tokens['ghostty.minimum-contrast']+':1 in Ghostty'
 }
 for(const button of buttons) button.onclick=()=>{

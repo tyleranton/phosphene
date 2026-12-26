@@ -78,3 +78,27 @@ test('Ghostty installs only the theme, backs up updates and protects local edits
   assert.equal(readFileSync(path,'utf8'),'custom')
   assert.equal(readFileSync(config,'utf8'),'background-opacity = 0.8\n')
 })
+
+test('GTK sync manages the three outputs together and preserves local changes',t=>{
+  const root=mkdtempSync(join(tmpdir(),'phosphene-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const {files}=compile()
+  const sync=(write,directory='config/gtk')=>syncTarget(files,'gtk',{root,directory},write,join(root,'.state'))
+  for(const dir of ['','../other','/etc','.git']) assert.throws(()=>sync(true,dir),/relative GTK/)
+  const names=['base16.json','gtk3.css','gtk4.css']
+  assert.deepEqual(sync(false).differences,names.map(name=>'config/gtk/'+name))
+  sync(true)
+  const path=name=>join(root,'config/gtk',name)
+  for(const name of names) assert.equal(readFileSync(path(name),'utf8'),files['gtk/'+name])
+  assert.deepEqual(sync(false).differences,[])
+  const original=files['gtk/gtk3.css']
+  files['gtk/gtk3.css']+='/* changed */\n'
+  writeFileSync(path('gtk4.css'),'local')
+  assert.throws(()=>sync(true),/local edits/)
+  assert.equal(readFileSync(path('gtk3.css'),'utf8'),original)
+  assert.equal(readFileSync(path('gtk4.css'),'utf8'),'local')
+  writeFileSync(path('gtk4.css'),files['gtk/gtk4.css'])
+  const {backup}=sync(true)
+  assert.equal(readFileSync(join(backup,'config/gtk/gtk3.css'),'utf8'),original)
+  assert.deepEqual(sync(false).differences,[])
+})

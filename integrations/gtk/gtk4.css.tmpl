@@ -1,0 +1,17 @@
+:root {
+ --accent-bg-color:{{gtk.accent}};
+ --accent-color:{{gtk.link}};
+ --accent-fg-color:{{gtk.accentText}};
+ --window-bg-color:{{gtk.content}};
+ --view-bg-color:{{gtk.content}};
+ --headerbar-bg-color:{{gtk.chrome}};
+ --card-bg-color:{{gtk.raised}};
+ --warning-color:{{gtk.warning}};
+}
+window, notebook, notebook > stack, .view {background-color:{{gtk.content}};color:{{gtk.body}};}
+notebook > header, actionbar {background-color:{{gtk.chrome}};}
+notebook > header tab {color:{{gtk.secondary}};}
+notebook > header tab:checked {color:{{gtk.strong}};}
+button, dropdown {background-color:{{gtk.raised}};}
+scale mark label, .dim-label {color:{{gtk.secondary}};opacity:1;}
+*:focus-visible {outline-color:{{gtk.focus}};}

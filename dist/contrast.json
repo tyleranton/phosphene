@@ -273,6 +273,104 @@
     "background": "#080a09"
   },
   {
+    "fg": "gtk.body",
+    "bg": "gtk.content",
+    "ratio": 12.708368092481194,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "gtk.secondary",
+    "bg": "gtk.content",
+    "ratio": 9.522891781848868,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "gtk.focus",
+    "bg": "gtk.content",
+    "ratio": 8.659662588644998,
+    "min": 3,
+    "background": "#080a09"
+  },
+  {
+    "fg": "gtk.body",
+    "bg": "gtk.chrome",
+    "ratio": 12.328186063102521,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "gtk.secondary",
+    "bg": "gtk.chrome",
+    "ratio": 9.238006083163542,
+    "min": 4.5,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "gtk.focus",
+    "bg": "gtk.chrome",
+    "ratio": 8.4006011519029,
+    "min": 3,
+    "background": "#0c0f0e"
+  },
+  {
+    "fg": "gtk.body",
+    "bg": "gtk.raised",
+    "ratio": 11.778340709839561,
+    "min": 4.5,
+    "background": "#111514"
+  },
+  {
+    "fg": "gtk.secondary",
+    "bg": "gtk.raised",
+    "ratio": 8.825984826164106,
+    "min": 4.5,
+    "background": "#111514"
+  },
+  {
+    "fg": "gtk.focus",
+    "bg": "gtk.raised",
+    "ratio": 8.02592871555691,
+    "min": 3,
+    "background": "#111514"
+  },
+  {
+    "fg": "gtk.selectedText",
+    "bg": "gtk.selection",
+    "ratio": 10.793766348268859,
+    "min": 4.5,
+    "background": "#171d1b"
+  },
+  {
+    "fg": "gtk.accentText",
+    "bg": "gtk.accent",
+    "ratio": 6.383163022381089,
+    "min": 4.5,
+    "background": "#6f9b72"
+  },
+  {
+    "fg": "gtk.accent",
+    "bg": "gtk.content",
+    "ratio": 6.247053435192754,
+    "min": 3,
+    "background": "#080a09"
+  },
+  {
+    "fg": "gtk.link",
+    "bg": "gtk.content",
+    "ratio": 12.531875347558062,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
+    "fg": "gtk.warning",
+    "bg": "gtk.content",
+    "ratio": 11.147946841909258,
+    "min": 4.5,
+    "background": "#080a09"
+  },
+  {
     "fg": "waybar.tasks",
     "bg": "bar over white",
     "ratio": 10.137096744743259,

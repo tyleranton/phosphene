@@ -1,0 +1,94 @@
+{
+  "$type": "color",
+  "gtk": {
+    "content": {
+      "$value": "{surface.canvas}"
+    },
+    "chrome": {
+      "$value": "{surface.group}"
+    },
+    "raised": {
+      "$value": "{surface.raised}"
+    },
+    "selection": {
+      "$value": "{surface.selected}"
+    },
+    "selectedText": {
+      "$value": "{semantic.link}"
+    },
+    "body": {
+      "$value": "{text.body}"
+    },
+    "secondary": {
+      "$value": "{palette.navText}"
+    },
+    "strong": {
+      "$value": "{text.strong}"
+    },
+    "focus": {
+      "$value": "{semantic.focus}"
+    },
+    "accent": {
+      "$value": "{semantic.active}"
+    },
+    "accentText": {
+      "$value": "{surface.inset}"
+    },
+    "link": {
+      "$value": "{semantic.link}"
+    },
+    "warning": {
+      "$value": "{palette.amber}"
+    }
+  },
+  "base16": {
+    "base00": {
+      "$value": "{palette.void}"
+    },
+    "base01": {
+      "$value": "{palette.black}"
+    },
+    "base02": {
+      "$value": "{palette.panel2}"
+    },
+    "base03": {
+      "$value": "{palette.steel2}"
+    },
+    "base04": {
+      "$value": "{palette.ash}"
+    },
+    "base05": {
+      "$value": "{palette.bone}"
+    },
+    "base06": {
+      "$value": "{palette.paper}"
+    },
+    "base07": {
+      "$value": "{palette.paper}"
+    },
+    "base08": {
+      "$value": "{palette.emergency}"
+    },
+    "base09": {
+      "$value": "{palette.amber}"
+    },
+    "base0A": {
+      "$value": "{palette.gold}"
+    },
+    "base0B": {
+      "$value": "{palette.phosphorDim}"
+    },
+    "base0C": {
+      "$value": "{palette.cyan}"
+    },
+    "base0D": {
+      "$value": "{palette.phosphorDim}"
+    },
+    "base0E": {
+      "$value": "{palette.goldDim}"
+    },
+    "base0F": {
+      "$value": "{palette.blood}"
+    }
+  }
+}

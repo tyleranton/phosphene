@@ -1,0 +1,12 @@
+@define-color window_bg_color {{gtk.content}};
+@define-color view_bg_color {{gtk.content}};
+@define-color sidebar_bg_color {{gtk.chrome}};
+@define-color headerbar_bg_color {{gtk.chrome}};
+@define-color theme_selected_bg_color {{gtk.selection}};
+@define-color theme_selected_fg_color {{gtk.selectedText}};
+menubar, toolbar, .toolbar, .sidebar, .sidebar .view, .sidebar treeview, .shortcuts-pane, .shortcuts-pane .view, statusbar {background:{{gtk.chrome}};color:{{gtk.secondary}};}
+menubar, toolbar {color:{{gtk.body}};}
+entry {background:{{gtk.raised}};color:{{gtk.body}};}
+.view:selected, iconview:selected, .view:selected:focus, treeview.view:selected {background:{{gtk.selection}};color:{{gtk.selectedText}};}
+.view:hover:not(:selected) {background-color:{{gtk.raised}};}
+*:focus {outline-color:{{gtk.focus}};}

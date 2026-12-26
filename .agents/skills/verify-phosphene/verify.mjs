@@ -39,12 +39,19 @@ async function inspect(browser, label, url, expected) {
   await page.locator('#obsidian .note').waitFor({state:'visible'})
   await page.evaluate(() => document.fonts.ready)
   log(label+' '+url+' sha256 '+hash(readFileSync(local)))
-  for (const id of ['website','waybar','ghostty','obsidian']) {
+  for (const id of ['website','waybar','ghostty','gtk','obsidian']) {
     const button = page.locator('button[data-id="'+id+'"]')
     log("Clicking "+id)
     await button.click({timeout:4000})
     assert.deepEqual(await page.locator('.tabs button[aria-pressed=true]').evaluateAll(nodes=>nodes.map(n=>n.dataset.id)),[id])
     assert.deepEqual(await page.locator('.sample:visible').evaluateAll(nodes=>nodes.map(n=>n.id)),[id])
+    if (id === "gtk") {
+      const slider = page.getByRole("slider", {name:"System Sounds"})
+      await slider.focus()
+      const initial = Number(await slider.inputValue())
+      await slider.press("ArrowRight")
+      assert.equal(Number(await slider.inputValue()),initial+1)
+    }
     log('Clicked '+id+' → '+await page.locator('#caption').innerText())
     await page.screenshot({path:join(evidence,label+'-'+id+'.png')})
   }

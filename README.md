@@ -26,7 +26,7 @@ These commands operate within this project. They do not install themes, edit con
 
 - [Palette](tokens/palette.tokens.json) defines the swatches. [Semantic roles](tokens/semantic.tokens.json) assign meaning. [Type](tokens/typography.tokens.json) and [spacing](tokens/spacing.tokens.json) provide shared defaults. [Surface mappings](tokens/surfaces/) record local roles.
 - [Components](components/) provides opt-in web styles. Load `dist/phosphene.css` and put `class="ph"` on a container. The file includes the shared variables. Add a surface stylesheet when using application roles.
-- [Adapters](adapters/) emit CSS custom properties for the website and Obsidian, GTK color definitions for Waybar, installable Obsidian and Waybar styles, and a Ghostty theme. [The preview](preview/index.html) uses the generated values.
+- [Adapters](adapters/) emit CSS custom properties for the website and Obsidian, GTK color definitions for Waybar, installable Obsidian and Waybar styles, a Ghostty theme, and GTK overrides with a Base16 palette. [The preview](preview/index.html) uses the generated values.
 - [Contrast results](dist/contrast.json) contain raw ratios for selected pairs. The checks use 4.5 for regular text and 3 for focus outlines. Waybar checks include the brightest wallpaper behind its translucent background and the critical-state tint. See [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
 | Target | Output | Scope |
@@ -35,6 +35,7 @@ These commands operate within this project. They do not install themes, edit con
 | Obsidian | `obsidian/` | Native package plus separate web variables in `obsidian.css`. |
 | Waybar | `waybar.css` | GTK definitions plus the complete stylesheet and Pango colors under `waybar/`. |
 | Ghostty | `ghostty/Phosphene` | Native theme with 16 ANSI slots, cursor, selection and minimum contrast. |
+| GTK | `gtk/` | Base16 colors and separate GTK 3 and GTK 4 overrides for a dark theme. |
 
 ## Consumers
 
@@ -43,15 +44,16 @@ Create an ignored `phosphene.local.json` with only the targets you use. Website 
 ```json
 {
   "website": { "root": "/path/to/site", "css": "assets/phosphene.css", "json": "data/phosphene.json" },
+  "gtk": { "root": "/path/to/checkout", "directory": "themes/gtk" },
   "ghostty": "/path/to/ghostty",
   "obsidian": "/path/to/vault",
   "waybar": { "root": "/path/to/bar", "css": "style.css", "json": "colors.json" }
 }
 ```
 
-Run `phosphene diff <target>` before and after each update. Use `phosphene sync website`, `phosphene sync waybar`, `phosphene install ghostty` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
+Run `phosphene diff <target>` before and after each update. Use `phosphene sync gtk`, `phosphene sync website`, `phosphene sync waybar`, `phosphene install ghostty` or `phosphene install obsidian`. Obsidian installs into `.obsidian/themes/Phosphene/` inside the vault.
 
-Every update verifies the generated build first. The command adopts matching files without rewriting them, backs up changed files under `.local/<target>/backup-*` and replaces each file atomically. It refuses unfamiliar edits based on hashes from the last update. Reconcile those edits with the sources before retrying. After an interruption, compare again and restore the original files from the printed backup if needed. Keep the generated pairs with the website and Waybar checkouts. Building or deploying a consumer requires no access to this project.
+Every update verifies the generated build first. The command adopts matching files without rewriting them, backs up changed files under `.local/<target>/backup-*` and replaces each file atomically. It refuses unfamiliar edits based on hashes from the last update. Reconcile those edits with the sources before retrying. After an interruption, compare again and restore the original files from the printed backup if needed. Keep generated outputs with each consumer checkout. Building or deploying a consumer requires no access to this project.
 
 ### Website
 
@@ -60,6 +62,14 @@ Load the stylesheet in the browser and use the JSON for build-time colors. Keep 
 ### Waybar
 
 The [GTK template](integrations/waybar/style.css.tmpl) supplies styling. The JSON supplies Pango colors. Keep module settings, thresholds and commands in the consumer. Compare the rendered configuration and stylesheet before reloading, then check the running bar.
+
+### GTK
+
+The [GTK mapping](tokens/surfaces/gtk.tokens.json) and [templates](integrations/gtk/) generate three files. Set an absolute checkout root and a relative output directory. Run `phosphene sync gtk` to update the checkout. Sync does not activate a desktop configuration.
+
+- `base16.json` supplies the 16 unprefixed hex values for Stylix. The consumer supplies metadata and controls fonts, icons and theme selection. Review any other applications sharing that palette.
+- Append `gtk3.css` and `gtk4.css` separately to the matching toolkits’ base stylesheets. A shared CSS field would send GTK 4 custom properties to GTK 3.
+- Verify the final generated files and reopen Thunar and Volume Control. Check selected filenames, sidebar contrast, the active tab, slider tracks and scale labels. The reviewed setup uses adw-gtk3-dark. Other GTK themes and applications may override these roles.
 
 ### Ghostty
 

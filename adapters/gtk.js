@@ -26,3 +26,24 @@ export function waybarTheme(entries, values, source) {
   if(css.includes('{{')) throw Error('Unresolved Waybar template')
   return css
 }
+
+function color(values,key) {
+  const value=values[key]
+  if(!/^#[a-f0-9]{6}$/.test(value)) throw Error('Expected GTK color '+key)
+  return value
+}
+
+export function gtkStyles(values,source) {
+  const css=source.replace(/\{\{(gtk\.\w+)\}\}/g,(_,key)=>color(values,key))
+  if(css.includes('{{')) throw Error('Unresolved GTK template')
+  return css
+}
+
+export function base16Scheme(values) {
+  const scheme={}
+  for(let i=0;i<16;i++) {
+    const slot='base0'+i.toString(16).toUpperCase()
+    scheme[slot]=color(values,'base16.'+slot).slice(1)
+  }
+  return JSON.stringify(scheme,null,2)+'\n'
+}

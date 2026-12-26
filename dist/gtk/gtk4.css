@@ -1,0 +1,17 @@
+:root {
+ --accent-bg-color:#6f9b72;
+ --accent-color:#9fdca5;
+ --accent-fg-color:#050606;
+ --window-bg-color:#080a09;
+ --view-bg-color:#080a09;
+ --headerbar-bg-color:#0c0f0e;
+ --card-bg-color:#111514;
+ --warning-color:#ffb347;
+}
+window, notebook, notebook > stack, .view {background-color:#080a09;color:#d7cfb0;}
+notebook > header, actionbar {background-color:#0c0f0e;}
+notebook > header tab {color:#acb6b0;}
+notebook > header tab:checked {color:#eee4c8;}
+button, dropdown {background-color:#111514;}
+scale mark label, .dim-label {color:#acb6b0;opacity:1;}
+*:focus-visible {outline-color:#d6a33a;}
