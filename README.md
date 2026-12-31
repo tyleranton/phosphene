@@ -91,7 +91,7 @@ The [terminal tokens](tokens/surfaces/terminal.tokens.json) define the palette a
 
 The [surface tokens](tokens/surfaces/obsidian.tokens.json) and [native templates](integrations/obsidian/) own the theme. The generated package in `dist/obsidian/` contains the complete theme and manifest. Select Phosphene in Appearance if needed. Inspect Live Preview and Reading view, links, callouts and heading scale. Verify the note, tab and breadcrumbs match each other in both window focus states.
 
-The adapter expands `{{palette.bone}}` to a value and `{{ref obsidian.note}}` to its native CSS variable when available. The `em` filter sizes headings relative to the editor font. The `rgb` filter emits channels for callouts.
+The adapter expands `{{palette.bone}}` to a value and `{{ref obsidian.note}}` to its native CSS variable when available. The `em` filter sizes headings relative to the editor font. Callouts use complete CSS colors so Obsidian can tint the background and color the title and icon.
 
 ## Token format
 

@@ -93,6 +93,7 @@ body.theme-dark {
   --checklist-done-color: var(--ph-muted);
 
   /* Quiet shell: crisp dividers, local context kept distinct from content. */
+  --ph-selection-marker: inset 2px 0 var(--ph-marker);
   --nav-item-color: {{ref obsidian.navigation}};
   --nav-item-color-hover: var(--ph-paper);
   --nav-item-color-active: var(--ph-green);
@@ -168,7 +169,7 @@ body.theme-dark {
   --table-border-color: var(--ph-rule);
   --bases-table-header-color: var(--ph-sage);
   --bases-table-cell-background-active: var(--ph-panel-raised);
-  --bases-table-cell-background-hover: var(--ph-panel);
+  --bases-table-row-background-hover: {{ref obsidian.selection}};
   --code-background: var(--ph-panel);
   --code-normal: var(--ph-bone);
   --code-comment: var(--ph-muted);
@@ -180,20 +181,20 @@ body.theme-dark {
   --code-tag: var(--ph-blue-steel);
   --code-operator: var(--ph-muted);
 
-  /* Callout variables need RGB channels, not hex strings, for Obsidian's rgba(). */
-  --callout-default: {{rgb palette.blueSteel}};
-  --callout-info: {{rgb palette.blueSteel}};
-  --callout-todo: {{rgb palette.phosphor}};
-  --callout-important: {{rgb palette.gold}};
-  --callout-summary: {{rgb palette.sage}};
-  --callout-example: {{rgb palette.blueSteel}};
-  --callout-tip: {{rgb palette.phosphor}};
-  --callout-success: {{rgb palette.phosphor}};
-  --callout-warning: {{rgb palette.hazard}};
-  --callout-question: {{rgb palette.amber}};
-  --callout-error: {{rgb palette.emergency}};
-  --callout-fail: {{rgb palette.emergency}};
-  --callout-bug: {{rgb palette.emergency}};
+  /* Obsidian uses these colors directly and mixes them into callout backgrounds. */
+  --callout-default: {{ref palette.blueSteel}};
+  --callout-info: {{ref palette.blueSteel}};
+  --callout-todo: {{ref palette.phosphor}};
+  --callout-important: {{ref palette.gold}};
+  --callout-summary: {{ref palette.sage}};
+  --callout-example: {{ref palette.blueSteel}};
+  --callout-tip: {{ref palette.phosphor}};
+  --callout-success: {{ref palette.phosphor}};
+  --callout-warning: {{ref palette.hazard}};
+  --callout-question: {{ref palette.amber}};
+  --callout-error: {{ref palette.emergency}};
+  --callout-fail: {{ref palette.emergency}};
+  --callout-bug: {{ref palette.emergency}};
   --callout-radius: {{radius.small}};
 }
 

@@ -93,6 +93,7 @@ body.theme-dark {
   --checklist-done-color: var(--ph-muted);
 
   /* Quiet shell: crisp dividers, local context kept distinct from content. */
+  --ph-selection-marker: inset 2px 0 var(--ph-marker);
   --nav-item-color: var(--ph-nav-text);
   --nav-item-color-hover: var(--ph-paper);
   --nav-item-color-active: var(--ph-green);
@@ -168,7 +169,7 @@ body.theme-dark {
   --table-border-color: var(--ph-rule);
   --bases-table-header-color: var(--ph-sage);
   --bases-table-cell-background-active: var(--ph-panel-raised);
-  --bases-table-cell-background-hover: var(--ph-panel);
+  --bases-table-row-background-hover: var(--ph-panel-hover);
   --code-background: var(--ph-panel);
   --code-normal: var(--ph-bone);
   --code-comment: var(--ph-muted);
@@ -180,20 +181,20 @@ body.theme-dark {
   --code-tag: var(--ph-blue-steel);
   --code-operator: var(--ph-muted);
 
-  /* Callout variables need RGB channels, not hex strings, for Obsidian's rgba(). */
-  --callout-default: 127, 154, 160;
-  --callout-info: 127, 154, 160;
-  --callout-todo: 159, 220, 165;
-  --callout-important: 214, 163, 58;
-  --callout-summary: 172, 191, 172;
-  --callout-example: 127, 154, 160;
-  --callout-tip: 159, 220, 165;
-  --callout-success: 159, 220, 165;
-  --callout-warning: 242, 201, 76;
-  --callout-question: 255, 179, 71;
-  --callout-error: 255, 80, 72;
-  --callout-fail: 255, 80, 72;
-  --callout-bug: 255, 80, 72;
+  /* Obsidian uses these colors directly and mixes them into callout backgrounds. */
+  --callout-default: var(--ph-blue-steel);
+  --callout-info: var(--ph-blue-steel);
+  --callout-todo: var(--ph-green);
+  --callout-important: var(--ph-gold);
+  --callout-summary: var(--ph-sage);
+  --callout-example: var(--ph-blue-steel);
+  --callout-tip: var(--ph-green);
+  --callout-success: var(--ph-green);
+  --callout-warning: #f2c94c;
+  --callout-question: var(--ph-amber);
+  --callout-error: var(--ph-emergency);
+  --callout-fail: var(--ph-emergency);
+  --callout-bug: var(--ph-emergency);
   --callout-radius: 2px;
 }
 
@@ -249,10 +250,12 @@ body.theme-dark {
   --ribbon-background-collapsed: var(--ph-panel);
   --divider-color: var(--ph-steel);
 }
+.theme-dark .mod-root .workspace-leaf-content[data-type="bases"],
 .theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] {
   --background-primary: var(--ph-black);
   background-color: var(--background-primary);
 }
+.theme-dark .mod-root .workspace-leaf-content[data-type="bases"] > .view-header,
 .theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
   background-color: var(--ph-black);
 }
@@ -269,13 +272,18 @@ body.theme-dark {
   font-weight: 500;
 }
 .theme-dark .nav-file-title.is-active {
-  box-shadow: inset 2px 0 var(--ph-marker);
+  box-shadow: var(--ph-selection-marker);
+}
+.theme-dark :is(.prompt, .suggestion-container) .suggestion-item.is-selected:not(.is-disabled, .is-warning, .suggestion-secret-key) {
+  color: var(--nav-item-color-active);
+  background-color: var(--nav-item-background-active);
+  box-shadow: var(--ph-selection-marker);
 }
 .theme-dark .view-header-breadcrumb-separator {
   color: var(--ph-gold);
 }
 .theme-dark .callout {
-  border-left: 2px solid rgb(var(--callout-color));
+  border-left: 2px solid var(--callout-color);
 }
 .theme-dark :is(button, a, .clickable-icon, [role="button"]):focus-visible {
   outline: 2px solid var(--ph-gold);

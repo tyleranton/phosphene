@@ -12,7 +12,7 @@ export function obsidianTheme(entries, values) {
   for (const [,name,path] of source.matchAll(/(--ph-[\w-]+): \{\{(palette\.\w+)\}\};/g)) {
     names.set(path, name)
   }
-  const css = source.replace(/\{\{(?:(ref|em|rgb) )?([\w.-]+)\}\}/g, (_,format,path) => {
+  const css = source.replace(/\{\{(?:(ref|em) )?([\w.-]+)\}\}/g, (_,format,path) => {
     assert(Object.hasOwn(values,path), 'Missing Obsidian token ' + path)
     const value = values[path]
     if (!format) return value
@@ -22,7 +22,6 @@ export function obsidianTheme(entries, values) {
       return value.replace(/rem$/, 'em')
     }
     assert(entries.get(path).type === 'color', 'Expected color for '+path)
-    if (format === 'rgb') return value.slice(1).match(/../g).map(c=>parseInt(c,16)).join(', ')
     let target = path
     while (!names.has(target)) {
       const alias = entries.get(target).value

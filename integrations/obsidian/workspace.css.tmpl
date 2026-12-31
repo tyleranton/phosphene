@@ -6,10 +6,12 @@
   --ribbon-background-collapsed: {{ref obsidian.ribbon}};
   --divider-color: {{ref obsidian.divider}};
 }
+.theme-dark .mod-root .workspace-leaf-content[data-type="bases"],
 .theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] {
   --background-primary: {{ref obsidian.note}};
   background-color: var(--background-primary);
 }
+.theme-dark .mod-root .workspace-leaf-content[data-type="bases"] > .view-header,
 .theme-dark .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
   background-color: {{ref obsidian.breadcrumbs}};
 }
@@ -26,13 +28,18 @@
   font-weight: 500;
 }
 .theme-dark .nav-file-title.is-active {
-  box-shadow: inset 2px 0 var(--ph-marker);
+  box-shadow: var(--ph-selection-marker);
+}
+.theme-dark :is(.prompt, .suggestion-container) .suggestion-item.is-selected:not(.is-disabled, .is-warning, .suggestion-secret-key) {
+  color: var(--nav-item-color-active);
+  background-color: var(--nav-item-background-active);
+  box-shadow: var(--ph-selection-marker);
 }
 .theme-dark .view-header-breadcrumb-separator {
   color: var(--ph-gold);
 }
 .theme-dark .callout {
-  border-left: 2px solid rgb(var(--callout-color));
+  border-left: 2px solid var(--callout-color);
 }
 .theme-dark :is(button, a, .clickable-icon, [role="button"]):focus-visible {
   outline: 2px solid {{ref obsidian.focus}};

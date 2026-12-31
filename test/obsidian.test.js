@@ -14,16 +14,39 @@ function build(entries=load()) {
 test('Obsidian roles drive real selectors and preserve editor-relative sizing',()=>{
   const entries=load()
   entries.get('obsidian.note').value='{palette.void}'
+  entries.get('obsidian.selection').value='{palette.steel1}'
   entries.get('obsidian.externalLink').value='{palette.gold}'
   entries.get('obsidian.titleSize').value.value=2
   const css=build(entries)['obsidian/theme.css']
-  for(const selector of ['[data-type="markdown"] {','> .view-header {','.mod-root .workspace-tab-header.is-active {']) {
-    assert(css.split(selector)[1].split('}')[0].includes('var(--ph-void)'))
+  const rules=css.split('}').map(rule=>rule.split('{'))
+  const leaves=['[data-type="markdown"]','[data-type="bases"]']
+  for(const selector of [...leaves,...leaves.map(s=>s+' > .view-header'),'.mod-root .workspace-tab-header.is-active']) {
+    const rule=rules.find(([selectors])=>selectors.split(',').some(s=>s.trim().endsWith(selector)))
+    assert(rule?.[1].includes('var(--ph-void)'),selector)
   }
+  assert.match(css,/--bases-table-row-background-hover: var\(--ph-rule\);/)
   assert.match(css,/--link-external-color: var\(--ph-gold\)/)
   assert.match(css,/--inline-title-size: 2em;/)
-  assert.match(css,/--callout-info: 127, 154, 160;/)
   assert(!css.includes('{{'))
+})
+
+test('selected prompt and link suggestions share the active file treatment',()=>{
+  const css=build()['obsidian/theme.css']
+  const selected=css.match(/:is\(\.prompt, \.suggestion-container\) \.suggestion-item\.is-selected[^{}]*\{([^}]*)\}/)?.[1]
+  assert.match(selected,/color: var\(--nav-item-color-active\);/)
+  assert.match(selected,/background-color: var\(--nav-item-background-active\);/)
+  assert.match(selected,/box-shadow: var\(--ph-selection-marker\);/)
+  assert.match(css,/\.nav-file-title\.is-active \{[^}]*box-shadow: var\(--ph-selection-marker\);/)
+})
+
+test('callouts supply complete CSS colors for native titles, tints and borders',()=>{
+  const css=build()['obsidian/theme.css']
+  for(const type of ['default','info','todo','important','summary','example','tip','success','warning','question','error','fail','bug']) {
+    const value=css.split('--callout-'+type+': ')[1]?.split(';')[0]
+    assert.match(value,/^(var\(--ph-[\w-]+\)|#[0-9a-f]{6})$/,type)
+  }
+  assert.match(css,/--callout-question: var\(--ph-amber\);/)
+  assert.match(css,/border-left: 2px solid var\(--callout-color\);/)
 })
 
 function fixture(t) {
